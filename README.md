@@ -1,6 +1,6 @@
 # Robusta Website
 
-The documentation site for [Robusta](https://github.com/robusta-rs/robusta), built with [VitePress](https://vitepress.dev).
+[robusta.rs](https://robusta.rs)
 
 ### Contributing
 
@@ -12,8 +12,3 @@ Then run:
 vp install
 vp run dev
 ```
-
-### Fonts
-
-The site serves Fraunces, JetBrains Mono, and Inter, all under the SIL Open Font License 1.1.
-Their license texts are published from `public/licenses/`.
