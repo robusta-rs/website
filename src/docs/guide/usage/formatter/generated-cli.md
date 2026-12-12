@@ -38,7 +38,7 @@ Format and lint Java source files.
 
 Verify Java formatting and lints; optionally preview or apply fixes.
 
-**Usage**: **`robusta`** **`check`** \[**`-c`**=_`PATH`_\] \[**`--no-nested-config`**\] \[**`--ignore-path`**=_`PATH`_\]... \[**`--ignore-pattern`**=_`PAT`_\]... \[**`-A`**=_`NAME`_ | **`-W`**=_`NAME`_ | **`-D`**=_`NAME`_\]... \[**`--fix`**\] \[**`--fix-suggestions`**\] \[**`--fix-dangerously`**\] \[**`--diff`** | **`--list-different`**\] \[**`--prune-suppressions`**\] \[**`--report-unused-suppressions`** | **`--report-unused-suppressions-severity`**=_`SEVERITY`_\] \[**`--reporter`**=_`FORMAT`_\] \[**`--debug`**=_`OPTIONS`_\] \[**`--quiet`**\] \[**`--deny-warnings`**\] \[**`--max-warnings`**=_`INT`_\] \[**`--silent`**\] \[**`--no-error-on-unmatched-pattern`**\] \[**`--threads`**=_`INT`_\] \[**`--color`**=_`WHEN`_\] \[**`--stdin-filepath`**=_`PATH`_\] \[_`PATH`_\]...
+**Usage**: **`robusta`** **`check`** \[**`-c`**=_`PATH`_\] \[**`--no-nested-config`**\] \[**`--ignore-path`**=_`PATH`_\]... \[**`--ignore-pattern`**=_`PAT`_\]... \[**`-A`**=_`NAME`_ | **`-W`**=_`NAME`_ | **`-D`**=_`NAME`_\]... \[**`--fix`**\] \[**`--unsafe-fixes`**\] \[**`--diff`** | **`--list-different`**\] \[**`--prune-suppressions`**\] \[**`--report-unused-suppressions`** | **`--report-unused-suppressions-severity`**=_`SEVERITY`_\] \[**`--reporter`**=_`FORMAT`_\] \[**`--debug`**=_`OPTIONS`_\] \[**`--quiet`**\] \[**`--deny-warnings`**\] \[**`--max-warnings`**=_`INT`_\] \[**`--silent`**\] \[**`--no-error-on-unmatched-pattern`**\] \[**`--threads`**=_`INT`_\] \[**`--color`**=_`WHEN`_\] \[**`--stdin-filepath`**=_`PATH`_\] \[_`PATH`_\]...
 
 ## Configuration options:
 
@@ -52,7 +52,7 @@ Verify Java formatting and lints; optionally preview or apply fixes.
 - **`    --ignore-path`**=_`PATH`_ &mdash;
   Path to an additional gitignore-syntax file. Can be specified multiple times.
 - **`    --ignore-pattern`**=_`PAT`_ &mdash;
-  Gitignore-syntax pattern to exclude, resolved from the working directory. Quote it so the shell does not expand it. These patterns are ordered and outrank `--ignore-path` files: the last one to match decides, and a leading `!` reincludes. Can be specified multiple times.
+  Gitignore-syntax pattern to exclude, resolved from the working directory. Quote it so the shell does not expand it. These patterns are ordered: the last one to match decides, and a leading `!` reincludes what an earlier one excluded. Can be specified multiple times.
 
 ## Rule filter options, applied over the configuration, left to right:
 
@@ -60,9 +60,10 @@ For example `-D style -A uppercase-long-suffix`.
 
 The categories are:
 
-- `correctness` - Code that is wrong or useless.
-- `style` - Consistency and readability concerns with no behavioral risk.
-- `suspicious` - Constructs that commonly indicate stale or misleading code.
+- `correctness` - Code that is wrong, or a variable, declaration, or statement that does nothing and does not write out what Java does implicitly.
+- `suspicious` - Code that is probably wrong but can be intended.
+- `pedantic` - A declaration or statement that writes out what Java does implicitly.
+- `style` - Code that Java can write in a shorter or more conventional form.
 - `all` - All registered rules.
 
 Arguments:
@@ -78,10 +79,8 @@ Arguments:
 
 - **`    --fix`** &mdash;
   Fix as many issues as possible. Only unfixed issues are reported.
-- **`    --fix-suggestions`** &mdash;
-  Apply auto-fixable suggestions. May change program behavior. Combines with --fix.
-- **`    --fix-dangerously`** &mdash;
-  Apply dangerous fixes and suggestions.
+- **`    --unsafe-fixes`** &mdash;
+  Include unsafe fixes, which may change what the code does or stop it compiling, in what --fix writes and what --diff and --list-different preview.
 
 ## Warning options:
 
@@ -120,15 +119,15 @@ Arguments:
 - **`    --prune-suppressions`** &mdash;
   Lower or remove obsolete counts in `robusta-suppressions.json`; never raise them.
 - **`    --report-unused-suppressions`** &mdash;
-  Report suppressions like `@SuppressWarnings("robusta:<rule>")` and `// robusta-disable-line` that match no finding. --fix-suggestions removes them.
+  Report suppressions like `@SuppressWarnings("robusta:<rule>")` and `// robusta-disable-line` that match no finding. --fix removes Robusta's own entries and keeps shared Java warning names.
 - **`    --report-unused-suppressions-severity`**=_`SEVERITY`_ &mdash;
   Same as --report-unused-suppressions, at severity allow, warn, or deny. Overrides the configuration.
 - **`    --reporter`**=_`FORMAT`_ &mdash;
-  Report format: default, json, checkstyle, github, gitlab, azure-devops, unix, agent, sarif, stylish, or junit.
+  Report format: default, json, checkstyle, github, gitlab, azure-devops, unix, agent, sarif, stylish, or junit. If omitted, use agent under a coding agent, github in GitHub Actions, or default elsewhere.
 - **`    --debug`**=_`OPTIONS`_ &mdash;
   Enable comma-separated debug options: timings reports per-rule lint timing.
 - **`    --stdin-filepath`**=_`PATH`_ &mdash;
-  Read one document from stdin instead of selecting files, resolving configuration against PATH. A fix flag prints the result to stdout and the report to stderr; no file is written.
+  Read one document from stdin instead of selecting files, resolving configuration against PATH. --fix prints the result to stdout and the report to stderr; no file is written.
 - **`-h`**, **`--help`** &mdash;
   Prints help information
 
@@ -150,7 +149,7 @@ Verify Java formatting; optionally preview or apply changes.
 - **`    --ignore-path`**=_`PATH`_ &mdash;
   Path to an additional gitignore-syntax file. Can be specified multiple times.
 - **`    --ignore-pattern`**=_`PAT`_ &mdash;
-  Gitignore-syntax pattern to exclude, resolved from the working directory. Quote it so the shell does not expand it. These patterns are ordered and outrank `--ignore-path` files: the last one to match decides, and a leading `!` reincludes. Can be specified multiple times.
+  Gitignore-syntax pattern to exclude, resolved from the working directory. Quote it so the shell does not expand it. These patterns are ordered: the last one to match decides, and a leading `!` reincludes what an earlier one excluded. Can be specified multiple times.
 
 ## Warning options:
 
@@ -189,11 +188,11 @@ Verify Java formatting; optionally preview or apply changes.
 - **`    --list-different`** &mdash;
   Print only the paths of files that would be changed, and the report to stderr.
 - **`    --reporter`**=_`FORMAT`_ &mdash;
-  Report format: default, json, checkstyle, github, gitlab, azure-devops, unix, agent, sarif, stylish, or junit.
+  Report format: default, json, checkstyle, github, gitlab, azure-devops, unix, agent, sarif, stylish, or junit. If omitted, use agent under a coding agent, github in GitHub Actions, or default elsewhere.
 - **`    --debug`**=_`OPTIONS`_ &mdash;
   Enable comma-separated debug options: timings reports per-rule lint timing.
 - **`    --stdin-filepath`**=_`PATH`_ &mdash;
-  Read one document from stdin instead of selecting files, resolving configuration against PATH. A fix flag prints the result to stdout and the report to stderr; no file is written.
+  Read one document from stdin instead of selecting files, resolving configuration against PATH. --fix prints the result to stdout and the report to stderr; no file is written.
 - **`-h`**, **`--help`** &mdash;
   Prints help information
 
@@ -236,7 +235,7 @@ Print the resolved configuration for the current directory as YAML.
 - **`    --ignore-path`**=_`PATH`_ &mdash;
   Path to an additional gitignore-syntax file. Can be specified multiple times.
 - **`    --ignore-pattern`**=_`PAT`_ &mdash;
-  Gitignore-syntax pattern to exclude, resolved from the working directory. Quote it so the shell does not expand it. These patterns are ordered and outrank `--ignore-path` files: the last one to match decides, and a leading `!` reincludes. Can be specified multiple times.
+  Gitignore-syntax pattern to exclude, resolved from the working directory. Quote it so the shell does not expand it. These patterns are ordered: the last one to match decides, and a leading `!` reincludes what an earlier one excluded. Can be specified multiple times.
 
 ## Available positional items:
 

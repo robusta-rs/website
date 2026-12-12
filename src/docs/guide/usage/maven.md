@@ -6,12 +6,8 @@ description: Run Robusta from Maven with the robusta-maven-plugin.
 # Maven
 
 The `rs.robusta:robusta-maven-plugin` plugin exposes goals that run the native
-executable bundled in published plugin artifacts.
-
-::: info Before the first release
-Version `0.1.0` has not been published. The plugin configuration below
-describes the intended release setup.
-:::
+executable for the running platform, which the plugin fetches from the
+repositories that served it.
 
 ## Configure the plugin
 
@@ -23,7 +19,7 @@ Add the plugin to your project's `pom.xml`:
     <plugin>
       <groupId>rs.robusta</groupId>
       <artifactId>robusta-maven-plugin</artifactId>
-      <version>0.1.0</version>
+      <version>0.2.0</version>
     </plugin>
   </plugins>
 </build>
@@ -46,6 +42,7 @@ mvn robusta:check-fix
 | `robusta:lint` / `robusta:lint-diff` / `robusta:lint-fix`       | Check, preview, or apply safe lint fixes.     |
 | `robusta:config-show`                                           | Print the module's resolved configuration.    |
 | `robusta:config-init`                                           | Create a starter configuration in the module. |
+| `robusta:version`                                               | Print the native executable's version.        |
 
 The goals have no default lifecycle phase. Invoke `robusta:check` explicitly
 when you want it in CI.
@@ -58,10 +55,10 @@ when you want it in CI.
 mvn robusta:lint-fix -Drobusta.args="--unsafe-fixes --report-unused-suppressions"
 ```
 
-For an arbitrary native command, use the pass-through goal:
+List the built-in rules through the lint goal:
 
 ```sh
-mvn robusta:run -Drobusta.args="lint --rules"
+mvn robusta:lint -Drobusta.args="--rules"
 ```
 
 ## Multi-module builds

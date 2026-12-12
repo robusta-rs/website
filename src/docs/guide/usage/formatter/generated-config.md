@@ -46,6 +46,14 @@ Where `else`, `catch`, and `finally` go after a closing brace. Default: `same-li
 `same-line` keeps the keyword on the closing brace's line, and `new-line`
 puts it on a new line.
 
+### format.chain-break-after
+
+type: `string[]`
+
+Method names whose first call in a broken method chain ends the chain's
+first line, where that line fits. In a name, `*` matches any run of
+characters. Default: `["stream", "parallelStream"]`.
+
 ### format.ignore-patterns
 
 type: `string[]`
@@ -237,6 +245,13 @@ Format settings that replace the ones in effect, each named setting on its own.
 
 Java formatter settings. Omitted values use `.editorconfig` fallbacks and
 then Robusta's built-in defaults.
+
+### format.text-blocks
+
+type: `boolean`
+
+Whether to place the opening and closing `"""` of a text block as Google Java Style
+does. Default: `false`.
 
 ## ignore-patterns
 

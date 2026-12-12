@@ -51,7 +51,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21 # your project's Java version
-      - run: ./gradlew robustaLint --args="--reporter github"
+      - run: ./gradlew robustaLint
 ```
 
 ```yaml [Maven]
@@ -79,14 +79,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 21 # your project's Java version
-      - run: mvn --batch-mode robusta:lint -Drobusta.args="--reporter github"
+      - run: mvn --batch-mode robusta:lint
 ```
 
 :::
 
-`--reporter github` prints findings as workflow commands, which GitHub shows as
-annotations on the affected lines. Without it, the log shows the default
-human-readable report.
+In GitHub Actions, Robusta reports findings as workflow commands by default,
+which GitHub shows as annotations on the affected lines. Pass a different
+`--reporter` to override this.
 
 ### GitLab CI
 
@@ -121,5 +121,5 @@ artifact.
 
 ### Gradle and Maven
 
-The [Gradle plugin](../gradle) and [Maven plugin](../maven) bundle the native
-executable and run it from your build.
+The [Gradle plugin](../gradle) and [Maven plugin](../maven) fetch the native
+executable for the running platform and run it from your build.
