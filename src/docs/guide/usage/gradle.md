@@ -5,13 +5,9 @@ description: Run Robusta from Gradle with the rs.robusta plugin.
 
 # Gradle
 
-The `rs.robusta` plugin registers formatting and lint tasks. Published plugin
-artifacts bundle the native executable.
-
-::: info Before the first release
-Version `0.1.0` has not been published. The plugin declaration below describes
-the intended release setup.
-:::
+The `rs.robusta` plugin registers formatting and lint tasks. They run the
+native executable for the running platform, which the plugin fetches from the
+repositories that served it.
 
 ## Apply the plugin
 
@@ -19,7 +15,7 @@ Apply the plugin once in `settings.gradle.kts`, so it applies to every project:
 
 ```kotlin
 plugins {
-    id("rs.robusta") version "0.1.0"
+    id("rs.robusta") version "0.2.0"
 }
 ```
 
@@ -40,6 +36,7 @@ plugins {
 | `robustaLint` / `robustaLintDiff` / `robustaLintFix`       | Check, preview, or apply safe lint fixes.      |
 | `robustaConfigShow`                                        | Print the project's resolved configuration.    |
 | `robustaConfigInit`                                        | Create a starter configuration in the project. |
+| `robustaVersion`                                           | Print the native executable's version.         |
 
 Robusta tasks are not attached to Gradle's `check` task automatically. Invoke
 `robustaCheck` explicitly in CI.
@@ -52,10 +49,10 @@ Robusta tasks are not attached to Gradle's `check` task automatically. Invoke
 ./gradlew robustaLintFix --args="--unsafe-fixes --report-unused-suppressions"
 ```
 
-Use `robustaRun` for an arbitrary native command:
+List the built-in rules through the lint task:
 
 ```sh
-./gradlew robustaRun --args="lint --rules"
+./gradlew robustaLint --args="--rules"
 ```
 
 ## Multi-project builds

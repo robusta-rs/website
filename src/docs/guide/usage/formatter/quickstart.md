@@ -10,17 +10,12 @@ workflows, with copy-paste commands.
 
 ## Install
 
-::: info Before the first release
-Version `0.1.0` has not been published. The plugin declarations and native
-executable below describe the intended release setup.
-:::
-
 ::: code-group
 
 ```kotlin [Gradle]
 // settings.gradle.kts
 plugins {
-    id("rs.robusta") version "0.1.0"
+    id("rs.robusta") version "0.2.0"
 }
 ```
 
@@ -31,7 +26,7 @@ plugins {
     <plugin>
       <groupId>rs.robusta</groupId>
       <artifactId>robusta-maven-plugin</artifactId>
-      <version>0.1.0</version>
+      <version>0.2.0</version>
     </plugin>
   </plugins>
 </build>
