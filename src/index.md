@@ -29,8 +29,3 @@ features:
     link: /docs/guide/usage/gradle
     linkText: Gradle and Maven
 ---
-
-::: info Development preview
-Robusta binaries and build-tool plugins have not been published yet. These
-guides describe the current source implementation.
-:::

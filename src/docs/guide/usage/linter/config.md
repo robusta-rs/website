@@ -146,9 +146,12 @@ lint:
 
 The categories are:
 
-- `correctness`: Code that is wrong or useless.
-- `suspicious`: Constructs that commonly indicate stale or misleading code.
-- `style`: Consistency and readability concerns with no behavioral risk.
+- `correctness`: Code that is wrong, or a variable, declaration, or statement
+  that does nothing and does not write out what Java does implicitly.
+- `suspicious`: Code that is probably wrong but can be intended.
+- `pedantic`: A declaration or statement that writes out what Java does
+  implicitly.
+- `style`: Code that Java can write in a shorter or more conventional form.
 
 A rule set under `lint.rules` overrides its category. You can also change
 categories from the CLI with the same `-A`, `-W`, and `-D` options, and `all`

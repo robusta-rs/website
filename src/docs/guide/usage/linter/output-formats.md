@@ -76,6 +76,9 @@ feature](https://docs.github.com/en/actions/reference/workflows-and-actions/work
 ::warning file=Example.java,line=3,endLine=3,col=18,endColumn=22,title=unused-import::Example.java:3:18: imported name `List` is never used
 ```
 
+Robusta selects this format by default when it runs in GitHub Actions. Pass a
+different `--reporter` to override this.
+
 ### `--reporter=gitlab`
 
 Outputs a [GitLab Code
@@ -157,7 +160,7 @@ platforms can ingest.
         "driver": {
           "name": "robusta",
           "informationUri": "https://robusta.rs",
-          "version": "0.1.0",
+          "version": "0.2.0",
           "rules": [
             {
               "id": "unused-import",

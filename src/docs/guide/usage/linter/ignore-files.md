@@ -89,5 +89,6 @@ ignore-patterns:
 ```
 
 On the command line, the last matching `--ignore-pattern` decides, and a `!`
-pattern re-includes a path an `--ignore-path` file excluded. No negation can
-select a file that `.gitignore` ignores.
+pattern re-includes only what an earlier `--ignore-pattern` excluded, not a
+path an `--ignore-path` file excluded. No negation can select a file that
+`.gitignore` ignores.

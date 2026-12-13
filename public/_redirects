@@ -38,3 +38,5 @@
 /docs/guide/usage/sorting.html /docs/guide/usage/formatter/sorting 301
 /docs/guide/usage/sorting/ /docs/guide/usage/formatter/sorting 301
 /docs/guide/usage/rules/* /docs/guide/usage/linter/rules/:splat 301
+/install.sh https://github.com/robusta-rs/robusta/releases/latest/download/install.sh 302
+/install.ps1 https://github.com/robusta-rs/robusta/releases/latest/download/install.ps1 302

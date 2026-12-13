@@ -1,32 +1,26 @@
 [
   {
-    "value": "unused-import",
-    "category": "correctness",
-    "fix": "fixable_fix",
-    "default": true
-  },
-  {
-    "value": "unused-local-variable",
-    "category": "correctness",
-    "fix": "fixable_dangerous_fix_or_suggestion",
-    "default": true
-  },
-  {
     "value": "broken-null-check",
-    "category": "suspicious",
+    "category": "correctness",
     "fix": "none",
-    "default": false
+    "default": true
   },
   {
     "value": "duplicate-import",
-    "category": "style",
-    "fix": "fixable_fix",
-    "default": false
+    "category": "correctness",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": true
   },
   {
     "value": "modifier-order",
     "category": "style",
     "fix": "fixable_fix",
+    "default": false
+  },
+  {
+    "value": "prefer-expression-lambda",
+    "category": "style",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": false
   },
   {
@@ -36,28 +30,34 @@
     "default": false
   },
   {
-    "value": "redundant-leading-super-call",
-    "category": "style",
+    "value": "redundant-return",
+    "category": "pedantic",
     "fix": "fixable_fix",
     "default": false
   },
   {
     "value": "redundant-semicolons",
-    "category": "style",
+    "category": "correctness",
     "fix": "fixable_fix",
+    "default": true
+  },
+  {
+    "value": "redundant-super-call",
+    "category": "pedantic",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": false
   },
   {
-    "value": "redundant-terminal-return",
-    "category": "style",
-    "fix": "fixable_fix",
-    "default": false
+    "value": "unused-import",
+    "category": "correctness",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": true
   },
   {
-    "value": "simplify-value-only-lambda-body",
-    "category": "style",
-    "fix": "fixable_fix",
-    "default": false
+    "value": "unused-local-variable",
+    "category": "correctness",
+    "fix": "fixable_safe_fix_or_unsafe_fix",
+    "default": true
   },
   {
     "value": "uppercase-long-suffix",
