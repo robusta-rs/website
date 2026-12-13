@@ -3,14 +3,6 @@ title: "Rules | Linter"
 editLink: false
 ---
 
-<script setup>
-import rules from '@data/rules.json' with { type: 'json' };
-
-const rulesCount = rules.length;
-const defaultCount = rules.filter((r) => r.default).length;
-const fixableCount = rules.filter((r) => r.fix !== "none").length;
-</script>
-
 # Rules
 
 - Total number of rules: {{ rulesCount }}

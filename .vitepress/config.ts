@@ -2,7 +2,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 import { groupIconMdPlugin, groupIconVitePlugin } from "vitepress-plugin-group-icons";
-import { ruleHowToUseMdPlugin } from "./plugins/ruleHowToUse";
+import { rulePagePlugin } from "./plugins/rulePage";
+import { rulesLlmTablePlugin } from "./plugins/rulesLlmTable";
 import llmstxt from "vitepress-plugin-llms";
 
 const TITLE = "Robusta";
@@ -35,7 +36,6 @@ export default defineConfig({
   markdown: {
     theme: { light: "gruvbox-light-medium", dark: "gruvbox-dark-medium" },
     config(md) {
-      md.use(ruleHowToUseMdPlugin);
       md.use(groupIconMdPlugin);
     },
   },
@@ -141,7 +141,24 @@ export default defineConfig({
         ],
       },
     ],
-    search: { provider: "local" },
+    search: {
+      provider: "local",
+      options: {
+        async _render(src, env, md) {
+          const html = await md.renderAsync(src, env);
+          // Filter out pages with `search: false` in the frontmatter.
+          if (env.frontmatter?.search === false) {
+            return "";
+          }
+
+          // Pages without a markdown H1 (e.g., auto-generated rule pages): inject one.
+          if (env.frontmatter?.title && !env.title) {
+            return (await md.renderAsync(`# ${(env.frontmatter as any).title}`)) + html;
+          }
+          return html;
+        },
+      },
+    },
     socialLinks: [{ icon: "github", link: "https://github.com/robusta-rs/robusta" }],
     footer: {
       copyright: `© ${new Date().getFullYear()} Thomas Ropke`,
@@ -163,7 +180,7 @@ export default defineConfig({
   },
   vite: {
     publicDir: resolve(dirname(fileURLToPath(import.meta.url)), "../public"),
-    plugins: [groupIconVitePlugin(), llmstxt()],
+    plugins: [groupIconVitePlugin(), rulesLlmTablePlugin(), rulePagePlugin(), llmstxt()],
     resolve: {
       alias: [
         {
