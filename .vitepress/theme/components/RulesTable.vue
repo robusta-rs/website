@@ -3,7 +3,7 @@ import { computed, ref, watch } from "vue";
 import { VPButton } from "vitepress/theme";
 // Import the generated rules data
 import rules from "@data/rules.json" with { type: "json" };
-import fixEmoji from "./utils/fixEmoji";
+import fixEmoji, { hasFix } from "./utils/fixEmoji";
 
 // Derive available filter options
 const categories = computed(() => {
@@ -89,10 +89,6 @@ watch([sortColumn, sortDirection, categoryFilter, hasFixOnly], () => {
 });
 
 // Helpers
-const hasFix = (fix: string) => {
-  return fix !== "none";
-};
-
 const fixTitle = (fix: string) => {
   switch (fix) {
     case "fixable_fix":
