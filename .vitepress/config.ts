@@ -151,9 +151,18 @@ export default defineConfig({
             return "";
           }
 
-          // Pages without a markdown H1 (e.g., auto-generated rule pages): inject one.
-          if (env.frontmatter?.title && !env.title) {
-            return (await md.renderAsync(`# ${(env.frontmatter as any).title}`)) + html;
+          // Always prefer `frontmatter.title` as the H1 in the search index when set,
+          // so the breadcrumb reflects the canonical page title (including product context).
+          if (env.frontmatter?.title) {
+            const title = (env.frontmatter as any).title;
+            // Pages without a markdown H1 (e.g., auto-generated rule pages): inject one.
+            if (!env.title) {
+              return (await md.renderAsync(`# ${title}`)) + html;
+            }
+            // Pages with their own H1: replace it in the indexed source so the
+            // search section title comes from frontmatter.title.
+            const prepared = src.replace(/^# .+$/m, `# ${title}`);
+            return await md.renderAsync(prepared, env);
           }
           return html;
         },
