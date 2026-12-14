@@ -75,3 +75,10 @@ native-pruned directories can retain separate scopes. Lifecycle-bound
 executions use their module's scope.
 
 A shared lock serializes plugin processes, including with Maven's `-T` option.
+
+## Examples
+
+A complete Maven project that applies the plugin, to copy when starting a
+project:
+
+- [Maven](https://github.com/robusta-rs/robusta-example/tree/main/maven)
