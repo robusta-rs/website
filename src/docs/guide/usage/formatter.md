@@ -20,7 +20,7 @@ through Java 25. Preview features are not supported.
 Formatting is deterministic and idempotent: formatting a formatted file changes
 nothing. Line width, indentation, wrapping, blank lines, and import order are
 configured per project, and options omitted from `robusta.yaml` are read from
-[`.editorconfig`](./formatter/config#editorconfig).
+[`.editorconfig`](./config#editorconfig).
 
 ## Batteries included
 
@@ -70,9 +70,9 @@ robusta format --fix
 
 ## Next steps
 
-- [Quickstart](./formatter/quickstart)
-- [Configuration](./formatter/config)
-- [Setup CI](./formatter/ci)
+- [Quickstart](./quickstart)
+- [Configuration](./config)
+- [Setup CI](./ci)
 
 ## References
 

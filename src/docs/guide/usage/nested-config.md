@@ -1,5 +1,5 @@
 ---
-title: "Nested configuration files | Linter"
+title: "Nested configuration files | Linter and Formatter"
 description: Use multiple robusta.yaml files to apply different settings to different parts of a repository.
 ---
 

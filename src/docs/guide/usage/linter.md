@@ -25,7 +25,7 @@ fix.
 ## Correctness-focused defaults
 
 By default, `correctness` rules warn and the other categories are allowed.
-Additional rules and [categories](/docs/guide/usage/linter/config#enable-groups-of-rules-with-categories)
+Additional rules and [categories](/docs/guide/usage/config#enable-groups-of-rules-with-categories)
 can be enabled as requirements evolve.
 
 ## Getting started
@@ -51,9 +51,9 @@ robusta lint
 
 Next steps:
 
-- [Quickstart](/docs/guide/usage/linter/quickstart)
-- [Configuration](/docs/guide/usage/linter/config)
-- [Setup CI](/docs/guide/usage/linter/ci)
+- [Quickstart](/docs/guide/usage/quickstart)
+- [Configuration](/docs/guide/usage/config)
+- [Setup CI](/docs/guide/usage/ci)
 
 ## What the linter supports
 
@@ -64,10 +64,10 @@ Java 25. Preview features are not supported.
 
 - [{{ ruleCount }} built-in rules](/docs/guide/usage/linter/rules), grouped into categories.
 - [Automatic fixes](/docs/guide/usage/linter/automatic-fixes) to apply safe changes quickly.
-- [Ignore files](/docs/guide/usage/linter/ignore-files) to control which paths are linted.
+- [Ignore files](/docs/guide/usage/ignore-files) to control which paths are linted.
 - [Inline suppressions](/docs/guide/usage/linter/ignore-comments) for ignoring rules within a file.
 - [Suppression baseline](/docs/guide/usage/linter/baseline) for enforcing a rule without fixing every existing error at once.
-- [Output formats](/docs/guide/usage/linter/output-formats) for CI and other tools.
+- [Output formats](/docs/guide/usage/output-formats) for CI and other tools.
 
 ## References
 
