@@ -73,3 +73,11 @@ boundaries can require separate runs; physical nesting alone does not
 guarantee coverage.
 
 A shared build service serializes Robusta tasks, including with `--parallel`.
+
+## Examples
+
+Complete Gradle projects that apply the plugin, to copy when starting a
+project:
+
+- [Kotlin DSL](https://github.com/robusta-rs/robusta-example/tree/main/gradle-kotlin)
+- [Groovy DSL](https://github.com/robusta-rs/robusta-example/tree/main/gradle-groovy)

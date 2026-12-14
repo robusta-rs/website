@@ -1,5 +1,5 @@
 ---
-title: "Output formats | Linter"
+title: "Output formats | Linter and Formatter"
 description: Report Robusta results in formats for CI and other tools.
 ---
 

@@ -69,30 +69,31 @@ export default defineConfig({
         ],
       },
       {
+        text: "Setup",
+        collapsed: false,
+        items: [
+          { text: "Quickstart", link: `${usage}quickstart` },
+          { text: "Configuration", link: `${usage}config` },
+          { text: "Nested configs", link: `${usage}nested-config` },
+          { text: "Gradle", link: `${usage}gradle` },
+          { text: "Maven", link: `${usage}maven` },
+          { text: "CI & other setup", link: `${usage}ci` },
+          { text: "Ignore files", link: `${usage}ignore-files` },
+          { text: "Output formats", link: `${usage}output-formats` },
+        ],
+      },
+      {
         text: "Linter",
         collapsed: true,
         link: `${usage}linter`,
         items: [
           { text: "Overview", link: `${usage}linter` },
           {
-            text: "Configure and integrate",
-            items: [
-              { text: "Quickstart", link: `${usage}linter/quickstart` },
-              { text: "Configuration", link: `${usage}linter/config` },
-              { text: "Gradle", link: `${usage}gradle` },
-              { text: "Maven", link: `${usage}maven` },
-              { text: "CI & other setup", link: `${usage}linter/ci` },
-              { text: "Nested configs", link: `${usage}linter/nested-config` },
-            ],
-          },
-          {
             text: "Features",
             items: [
               { text: "Automatic fixes", link: `${usage}linter/automatic-fixes` },
-              { text: "Ignore files", link: `${usage}linter/ignore-files` },
               { text: "Inline suppressions", link: `${usage}linter/ignore-comments` },
               { text: "Suppression baseline", link: `${usage}linter/baseline` },
-              { text: "Output formats", link: `${usage}linter/output-formats` },
             ],
           },
           {
@@ -112,21 +113,8 @@ export default defineConfig({
         items: [
           { text: "Overview", link: `${usage}formatter` },
           {
-            text: "Configure and integrate",
-            items: [
-              { text: "Quickstart", link: `${usage}formatter/quickstart` },
-              { text: "Configuration", link: `${usage}formatter/config` },
-              { text: "Gradle", link: `${usage}gradle` },
-              { text: "Maven", link: `${usage}maven` },
-              { text: "CI & other setup", link: `${usage}formatter/ci` },
-            ],
-          },
-          {
             text: "Features",
-            items: [
-              { text: "Ignore files", link: `${usage}formatter/ignore-files` },
-              { text: "Sorting", link: `${usage}formatter/sorting` },
-            ],
+            items: [{ text: "Sorting", link: `${usage}formatter/sorting` }],
           },
           {
             text: "Reference",
