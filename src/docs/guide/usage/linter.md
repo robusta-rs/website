@@ -58,7 +58,7 @@ Next steps:
 ## What the linter supports
 
 The linter checks `.java` files written in the finalized Java grammar through
-Java 25. Preview features are not supported.
+Java 27. Preview features are not supported.
 
 ## Features
 
