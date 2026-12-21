@@ -47,5 +47,5 @@ with tools such as SonarQube, Error Prone, and SpotBugs.
 
 ## Java support
 
-The formatter covers the finalized Java grammar through Java 25. Preview
+The formatter covers the finalized Java grammar through Java 27. Preview
 features are not supported.

@@ -13,7 +13,7 @@ as `robusta format`, or together with the [linter](./linter) as
 ## Supported languages
 
 The formatter covers `.java` files written in the finalized Java grammar
-through Java 25. Preview features are not supported.
+through Java 27. Preview features are not supported.
 
 ## Deterministic formatting
 
