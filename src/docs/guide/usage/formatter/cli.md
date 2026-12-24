@@ -1,5 +1,6 @@
 ---
 title: "Command-line Interface | Formatter"
+description: All Robusta formatter command-line flags and options.
 editLink: false
 ---
 

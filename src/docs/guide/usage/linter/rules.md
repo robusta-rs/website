@@ -1,5 +1,6 @@
 ---
 title: "Rules | Linter"
+description: All Robusta linter rules, with their category, default status, and fix availability.
 editLink: false
 ---
 

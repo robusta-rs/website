@@ -1,5 +1,6 @@
 ---
 title: "Command-line Interface | Linter"
+description: All Robusta linter command-line flags and options.
 editLink: false
 ---
 

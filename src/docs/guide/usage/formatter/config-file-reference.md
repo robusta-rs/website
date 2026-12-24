@@ -1,5 +1,6 @@
 ---
 title: "Config file reference | Formatter"
+description: All Robusta formatter configuration options, with types and defaults.
 editLink: false
 ---
 
