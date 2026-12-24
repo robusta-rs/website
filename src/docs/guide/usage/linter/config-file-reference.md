@@ -1,5 +1,6 @@
 ---
 title: "Config file reference | Linter"
+description: All Robusta linter configuration file options.
 editLink: false
 ---
 

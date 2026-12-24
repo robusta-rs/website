@@ -177,7 +177,20 @@ export default defineConfig({
   },
   vite: {
     publicDir: resolve(dirname(fileURLToPath(import.meta.url)), "../public"),
-    plugins: [groupIconVitePlugin(), rulesLlmTablePlugin(), rulePagePlugin(), llmstxt()],
+    plugins: [
+      groupIconVitePlugin(),
+      rulesLlmTablePlugin(),
+      rulePagePlugin(),
+      llmstxt({
+        details:
+          "Each Robusta rule is documented at `/docs/guide/usage/linter/rules/{rule}.md`, e.g. `/docs/guide/usage/linter/rules/unused-import.md` for `unused-import`.",
+        ignoreFilesPerOutput: {
+          // Rule pages are reachable by the URL pattern in `details`,
+          // and `generated-*.md` are only partials included by other pages
+          llmsTxt: ["docs/guide/usage/linter/rules/**", "**/generated-*.md"],
+        },
+      }),
+    ],
     resolve: {
       alias: [
         {
