@@ -19,6 +19,10 @@ plugins {
 }
 ```
 
+## Requirements
+
+The plugin requires Gradle 7.3 or later, running on Java 8 or later.
+
 ## Run a task
 
 ```sh
