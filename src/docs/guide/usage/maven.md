@@ -25,6 +25,10 @@ Add the plugin to your project's `pom.xml`:
 </build>
 ```
 
+## Requirements
+
+The plugin requires Maven 3.1 or later, running on Java 8 or later.
+
 ## Run a goal
 
 ```sh
