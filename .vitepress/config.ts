@@ -74,6 +74,7 @@ export default defineConfig({
         items: [
           { text: "Quickstart", link: `${usage}quickstart` },
           { text: "Configuration", link: `${usage}config` },
+          { text: "Coding agents", link: `${usage}coding-agents` },
           { text: "Nested configs", link: `${usage}nested-config` },
           { text: "Gradle", link: `${usage}gradle` },
           { text: "Maven", link: `${usage}maven` },
