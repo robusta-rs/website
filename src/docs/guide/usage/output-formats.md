@@ -32,7 +32,7 @@ This is the default output format if none is specified.
   help: Remove the unused import.
 
 Found 1 warning and 0 errors.
-Finished in 0ms on 1 file with 2 rules using 14 threads.
+Finished in 0ms on 1 file with 5 rules using 14 threads.
 ```
 
 ### `--reporter=agent`
@@ -52,6 +52,9 @@ which Azure Pipelines shows as source annotations.
 
 ```
 ##vso[task.logissue type=warning;sourcepath=Example.java;linenumber=3;columnnumber=18;code=unused-import;]imported name `List` is never used
+
+Found 1 warning and 0 errors.
+Finished in 0ms on 1 file with 5 rules using 14 threads.
 ```
 
 ### `--reporter=checkstyle`
@@ -74,6 +77,9 @@ feature](https://docs.github.com/en/actions/reference/workflows-and-actions/work
 
 ```
 ::warning file=Example.java,line=3,endLine=3,col=18,endColumn=22,title=unused-import::Example.java:3:18: imported name `List` is never used
+
+Found 1 warning and 0 errors.
+Finished in 0ms on 1 file with 5 rules using 14 threads.
 ```
 
 Robusta selects this format by default when it runs in GitHub Actions. Pass a
@@ -105,28 +111,35 @@ report.
 
 ### `--reporter=json`
 
-Outputs Robusta's own JSON report, with a per-file `formatted` flag under
-`check` and `format`.
+Outputs the findings as one JSON document, in the layout of Oxlint's JSON
+report.
 
 ```json
 {
-  "files": [
+  "diagnostics": [
     {
-      "path": "Example.java",
-      "diagnostics": [
+      "message": "imported name `List` is never used",
+      "code": "unused-import",
+      "severity": "warning",
+      "url": "https://robusta.rs/docs/guide/usage/linter/rules/unused-import",
+      "help": "Remove the unused import.",
+      "filename": "Example.java",
+      "labels": [
         {
-          "ruleId": "unused-import",
-          "severity": "warning",
-          "message": "imported name `List` is never used",
-          "line": 3,
-          "column": 18
+          "span": {
+            "offset": 39,
+            "length": 4,
+            "line": 3,
+            "column": 18
+          }
         }
       ]
     }
   ],
-  "summary": {
-    "diagnostics": 1
-  }
+  "number_of_files": 1,
+  "number_of_rules": 5,
+  "threads_count": 14,
+  "start_time": 0.010287708
 }
 ```
 
@@ -152,28 +165,49 @@ platforms can ingest.
 
 ```json
 {
-  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
   "version": "2.1.0",
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
   "runs": [
     {
       "tool": {
         "driver": {
           "name": "robusta",
+          "version": "0.3.0",
+          "semanticVersion": "0.3.0",
           "informationUri": "https://robusta.rs",
-          "version": "0.2.0",
           "rules": [
             {
               "id": "unused-import",
+              "name": "unused-import",
               "shortDescription": {
                 "text": "Reports single imports whose imported name is never referenced."
+              },
+              "fullDescription": {
+                "text": "Reports a single type or single static import whose imported simple name\nis referenced nowhere in the compilation unit and offers a deletion,\nunsafe where the import holds a comment.\n\nA name used only in Javadoc, the documentation comment of a declaration\n(`{@link C}`, `@see`, `@throws`, …), counts as used, so its import is\nneither reported nor removed. On-demand and module imports need\nclass-path or module-graph resolution to decide, so this file-local rule\ndeliberately leaves them alone."
+              },
+              "help": {
+                "text": "Reports single imports whose imported name is never referenced."
+              },
+              "helpUri": "https://robusta.rs/docs/guide/usage/linter/rules/unused-import",
+              "properties": {
+                "category": "correctness",
+                "fix": "fixable_safe_fix_or_unsafe_fix"
               }
             }
           ]
         }
       },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "Example.java"
+          }
+        }
+      ],
       "results": [
         {
           "ruleId": "unused-import",
+          "ruleIndex": 0,
           "level": "warning",
           "message": {
             "text": "imported name `List` is never used"
@@ -182,7 +216,8 @@ platforms can ingest.
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "Example.java"
+                  "uri": "Example.java",
+                  "index": 0
                 },
                 "region": {
                   "startLine": 3,
@@ -194,7 +229,8 @@ platforms can ingest.
             }
           ]
         }
-      ]
+      ],
+      "columnKind": "unicodeCodePoints"
     }
   ]
 }

@@ -72,5 +72,5 @@ Java 27. Preview features are not supported.
 ## References
 
 - [Rules reference](/docs/guide/usage/linter/rules)
-- [CLI reference](/docs/guide/usage/linter/cli)
-- [Config file reference](/docs/guide/usage/linter/config-file-reference)
+- [CLI reference](/docs/guide/usage/cli)
+- [Config file reference](/docs/guide/usage/config-file-reference)

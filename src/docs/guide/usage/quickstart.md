@@ -13,9 +13,13 @@ copy-paste commands.
 ::: code-group
 
 ```kotlin [Gradle]
-// settings.gradle.kts
+// build.gradle.kts
 plugins {
-    id("rs.robusta") version "0.2.0"
+    id("rs.robusta") version "0.3.0"
+}
+
+repositories {
+    mavenCentral()
 }
 ```
 
@@ -26,7 +30,7 @@ plugins {
     <plugin>
       <groupId>rs.robusta</groupId>
       <artifactId>robusta-maven-plugin</artifactId>
-      <version>0.2.0</version>
+      <version>0.3.0</version>
     </plugin>
   </plugins>
 </build>
@@ -81,8 +85,7 @@ The [Gradle](./gradle) and [Maven](./maven) pages list every task and goal.
 
 ## Usage
 
-For the complete list of options, see the CLI reference for the
-[linter](./linter/cli) or the [formatter](./formatter/cli).
+For the complete list of options, see the [CLI reference](./cli).
 
 ```sh
 robusta check [OPTIONS] [PATH]...
@@ -219,3 +222,4 @@ The full list is in the [Rules reference](./linter/rules).
 - [Setup CI](./ci)
 - Adopt a rule in existing code: [Suppression baseline](./linter/baseline)
 - Learn advanced features: [sorting](./formatter/sorting)
+- [CLI reference](./cli)

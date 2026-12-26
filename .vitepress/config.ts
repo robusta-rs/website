@@ -81,6 +81,8 @@ export default defineConfig({
           { text: "CI & other setup", link: `${usage}ci` },
           { text: "Ignore files", link: `${usage}ignore-files` },
           { text: "Output formats", link: `${usage}output-formats` },
+          { text: "CLI reference", link: `${usage}cli` },
+          { text: "Configuration file reference", link: `${usage}config-file-reference` },
         ],
       },
       {
@@ -99,11 +101,7 @@ export default defineConfig({
           },
           {
             text: "Reference",
-            items: [
-              { text: "Rules reference", link: `${usage}linter/rules` },
-              { text: "CLI reference", link: `${usage}linter/cli` },
-              { text: "Config file reference", link: `${usage}linter/config-file-reference` },
-            ],
+            items: [{ text: "Rules reference", link: `${usage}linter/rules` }],
           },
         ],
       },
@@ -116,16 +114,6 @@ export default defineConfig({
           {
             text: "Features",
             items: [{ text: "Sorting", link: `${usage}formatter/sorting` }],
-          },
-          {
-            text: "Reference",
-            items: [
-              { text: "CLI reference", link: `${usage}formatter/cli` },
-              {
-                text: "Configuration file reference",
-                link: `${usage}formatter/config-file-reference`,
-              },
-            ],
           },
         ],
       },
