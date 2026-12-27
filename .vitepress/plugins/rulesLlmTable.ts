@@ -1,35 +1,37 @@
-import type { Plugin } from "vite-plus";
-import rules from "../data/rules.json" with { type: "json" };
-import fixEmoji, { hasFix } from "../theme/components/utils/fixEmoji";
+import type { Plugin } from "vitepress";
+import rules from "../data/rules.json";
+import { fixes } from "../theme/components/utils/fixEmoji";
+import { perReader } from "./rulePage";
 
-// `rules.md` lists rules with the Vue `<RulesTable />`, which LLM-friendly outputs cannot render.
-// This runs before `vitepress-plugin-llms`, so both the page and those outputs see the result:
-// - Fill the counts in `rules.md` with numbers
-// - Append a static table that only those outputs keep (`<llm-only>`)
+const counts: Record<string, number> = {
+  rulesCount: rules.length,
+  defaultCount: rules.filter((rule) => rule.default).length,
+  fixableCount: rules.filter((rule) => rule.fix !== "none").length,
+};
+
+/** Fills in the counts of the rules page, and writes its table out for the page's Markdown copy. */
 export function rulesLlmTablePlugin(): Plugin {
   return {
     name: "robusta:rules-llm-table",
     enforce: "pre",
-    transform: {
-      filter: { id: /\/docs\/guide\/usage\/linter\/rules\.md$/ },
-      handler(code) {
-        const table = [
-          "| Rule | Category | Default | Fixable? |",
-          "| --- | --- | --- | --- |",
-          ...rules.map(
-            (r) =>
-              `| [${r.value}](/docs/guide/usage/linter/rules/${r.value}.md) | ${r.category} | ${r.default ? "✅" : ""} | ${fixEmoji(r.fix)} |`,
-          ),
-        ];
+    transform(code, id) {
+      if (!id.endsWith("/usage/linter/rules.md")) return;
 
-        return (
-          code
-            .replace("{{ rulesCount }}", String(rules.length))
-            .replace("{{ defaultCount }}", String(rules.filter((r) => r.default).length))
-            .replace("{{ fixableCount }}", String(rules.filter((r) => hasFix(r.fix)).length)) +
-          `\n<llm-only>\n\n${table.join("\n")}\n\n</llm-only>\n`
-        );
-      },
+      return code
+        .replace(/\{\{ (\w+) \}\}/g, (_, name: string) => String(counts[name]))
+        .replace("<RulesTable />", () => perReader("<RulesTable />", markdownTable()));
     },
   };
+}
+
+function markdownTable(): string {
+  const rows = rules.map(({ value, category, default: isDefault, fix }) => [
+    `[${value}](/docs/guide/usage/linter/rules/${value}.md)`,
+    category,
+    isDefault ? "✅" : "",
+    fixes[fix].icon,
+  ]);
+  return [["Rule", "Category", "Default", "Fixable?"], Array(4).fill("---"), ...rows]
+    .map((cells) => `| ${cells.join(" | ")} |`)
+    .join("\n");
 }

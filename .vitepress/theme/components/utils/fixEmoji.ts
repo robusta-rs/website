@@ -1,53 +1,44 @@
-const fixEmoji = (fix: string) => {
-  switch (fix) {
-    case "fixable_fix":
-    case "conditional_fix":
-      return "🛠️";
-    case "fixable_unsafe_fix":
-    case "conditional_unsafe_fix":
-      return "⚠️ 🛠️";
-    case "fixable_safe_fix_or_unsafe_fix":
-    case "conditional_safe_fix_or_unsafe_fix":
-      return "🛠️ ⚠️ 🛠️";
-    case "none":
-    default:
-      return "";
-  }
+interface Fix {
+  icon: string;
+  title: string;
+  message: string;
+}
+
+/** How the site shows each `fix` value that `rules.json` and the rule pages hold. */
+export const fixes: Record<string, Fix> = {
+  none: {
+    icon: "",
+    title: "No fix available",
+    message: "No auto-fix is available for this rule.",
+  },
+  fixable_fix: {
+    icon: "🛠️",
+    title: "Has automatic fix",
+    message: "An auto-fix is available for this rule.",
+  },
+  fixable_unsafe_fix: {
+    icon: "⚠️ 🛠️",
+    title: "Has unsafe fix",
+    message: "An unsafe auto-fix is available for this rule.",
+  },
+  fixable_safe_fix_or_unsafe_fix: {
+    icon: "🛠️ ⚠️ 🛠️",
+    title: "Has safe or unsafe fix",
+    message: "A safe and an unsafe auto-fix are available for this rule.",
+  },
+  conditional_fix: {
+    icon: "🛠️",
+    title: "Has automatic fix in some cases",
+    message: "An auto-fix is available for some of the code this rule reports.",
+  },
+  conditional_unsafe_fix: {
+    icon: "⚠️ 🛠️",
+    title: "Has unsafe fix in some cases",
+    message: "An unsafe auto-fix is available for some of the code this rule reports.",
+  },
+  conditional_safe_fix_or_unsafe_fix: {
+    icon: "🛠️ ⚠️ 🛠️",
+    title: "Has safe or unsafe fix in some cases",
+    message: "A safe or an unsafe auto-fix is available for some of the code this rule reports.",
+  },
 };
-
-export const hasFix = (fix: string) => fix !== "none";
-
-export const fixMessage = (fix: string | undefined) => {
-  const f = fix ?? "none";
-
-  if (f === "none") {
-    return "No auto-fix is available for this rule.";
-  }
-
-  // Parse tokens after the prefix (e.g., "fixable_safe_fix_or_unsafe_fix")
-  const tokens = f.split("_");
-  const prefix = tokens[0];
-  const rest = tokens.slice(1);
-  const isConditional = prefix === "conditional";
-  const isUnsafe = rest.includes("unsafe");
-  const isSafe = rest.includes("safe");
-
-  let message = "auto-fix is available for this rule";
-  if (isSafe && isUnsafe) {
-    message = "safe and an unsafe auto-fix are available for this rule";
-  } else if (isUnsafe) {
-    message = "unsafe auto-fix is available for this rule";
-  }
-
-  // Article selection
-  const first = message.trim().charAt(0).toLowerCase();
-  const article = ["a", "e", "i", "o", "u"].includes(first) ? "An" : "A";
-
-  if (isConditional) {
-    message += " for some violations";
-  }
-
-  return `${article} ${message}.`;
-};
-
-export default fixEmoji;

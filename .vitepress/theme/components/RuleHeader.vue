@@ -1,62 +1,37 @@
 <script setup lang="ts">
 import { useData } from "vitepress";
-import Alert from "./Alert.vue";
 import { computed } from "vue";
-import fixEmoji, { fixMessage } from "./utils/fixEmoji";
+import Alert from "./Alert.vue";
+import { fixes } from "./utils/fixEmoji";
 
 const { frontmatter } = useData();
-const rule = frontmatter.value.rule;
-const category = frontmatter.value.category;
-const fix = frontmatter.value.fix;
-
-const hasFixMessage = computed(() => {
-  return fix !== "none";
-});
-
-const emoji = computed(() => fixEmoji(fix));
+const fix = computed(() => fixes[frontmatter.value.fix]);
 </script>
 
 <template>
-  <div>
-    <header>
-      <a class="back-to-rules" href="/docs/guide/usage/linter/rules" aria-label="Back to rules"
-        >← Back to rules</a
-      >
-      <h1>{{ rule }} <Badge type="info" :text="category" /></h1>
-    </header>
-
-    <div class="rule-meta">
-      <Alert v-if="frontmatter.default" class="default-on" type="success">
-        <span class="emoji">✅</span> This rule is turned on by default.
-      </Alert>
-
-      <Alert v-if="hasFixMessage" class="fix" type="info">
-        <span class="emoji">{{ emoji }}</span> {{ fixMessage(fix) }}
-      </Alert>
-    </div>
-  </div>
+  <a class="overview" href="/docs/guide/usage/linter/rules">
+    <span aria-hidden="true">←</span> Back to rules
+  </a>
+  <h1>
+    {{ frontmatter.rule }}
+    <Badge type="info">{{ frontmatter.category }}</Badge>
+  </h1>
+  <Alert v-if="frontmatter.default" icon="✅">This rule is turned on by default.</Alert>
+  <Alert v-if="fix.icon" :icon="fix.icon">{{ fix.message }}</Alert>
 </template>
 
 <style scoped>
-.back-to-rules {
-  display: inline-block;
-  margin-bottom: 0.25rem;
-  color: var(--vp-c-link);
+.overview {
+  color: var(--vp-c-text-1);
+  font-size: 15px;
   text-decoration: none;
-  font-size: 0.95rem;
 }
 
-.back-to-rules:hover {
-  text-decoration: underline;
+.overview:hover {
+  color: var(--vp-c-brand-1);
 }
 
-header .back-to-rules {
-  margin-bottom: 0.5rem;
-}
-
-header h1 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+h1 {
+  margin: 8px 0 16px;
 }
 </style>
