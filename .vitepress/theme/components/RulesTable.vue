@@ -1,191 +1,83 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import rules from "@data/rules.json";
 import { VPButton } from "vitepress/theme";
-// Import the generated rules data
-import rules from "@data/rules.json" with { type: "json" };
-import fixEmoji, { hasFix } from "./utils/fixEmoji";
+import { computed, onMounted, ref, watch } from "vue";
+import { fixes } from "./utils/fixEmoji";
 
-// Derive available filter options
-const categories = computed(() => {
-  const set = new Set(rules.map((r) => r.category));
-  return Array.from(set).sort((a, b) => a.localeCompare(b));
+type Rule = (typeof rules)[number];
+
+const columns = [
+  { key: "name", label: "Rule name", sortValue: (rule: Rule) => rule.value },
+  { key: "category", label: "Category", sortValue: (rule: Rule) => rule.category },
+  { key: "default", label: "Default", sortValue: (rule: Rule) => (rule.default ? 0 : 1) },
+  { key: "fix", label: "Fixable?", sortValue: (rule: Rule) => fixes[rule.fix].icon },
+];
+const categories = [...new Set(rules.map((rule) => rule.category))].sort();
+
+const sort = ref("name");
+const descending = ref(false);
+const category = ref("all");
+const onlyFixable = ref(false);
+
+const rows = computed(() => {
+  const { sortValue } = columns.find((column) => column.key === sort.value)!;
+  const order = descending.value ? -1 : 1;
+  return rules
+    .filter((rule) => category.value === "all" || rule.category === category.value)
+    .filter((rule) => !onlyFixable.value || rule.fix !== "none")
+    .sort((a, b) => {
+      const [left, right] = [sortValue(a), sortValue(b)];
+      return left === right ? 0 : left < right ? -order : order;
+    });
 });
 
-// Sorting and filtering state
-type SortColumn = "name" | "category" | "default" | "fix";
-type SortDirection = "asc" | "desc";
-
-const allowedColumns = new Set(["name", "category", "default", "fix"]);
-const allowedDirs = new Set(["asc", "desc"]);
-
-const sortColumn = ref<SortColumn>("name");
-const sortDirection = ref<SortDirection>("asc");
-const categoryFilter = ref("all");
-const hasFixOnly = ref(false);
-
-const toggleSort = (column: SortColumn) => {
-  if (sortColumn.value === column) {
-    sortDirection.value = sortDirection.value === "asc" ? "desc" : "asc";
-  } else {
-    sortColumn.value = column;
-    sortDirection.value = "asc";
-  }
-};
-
-const resetFilters = () => {
-  categoryFilter.value = "all";
-  hasFixOnly.value = false;
-};
-
-const handleInitialQueryParams = () => {
-  const params = new URLSearchParams(location.search);
-  const sortKey = params.get("sort") ?? "name";
-  const directionKey = params.get("dir") ?? "asc";
-  const categoryKey = params.get("category") ?? "all";
-  const hasFixKey = params.get("has_fix");
-
-  if (sortKey && allowedColumns.has(sortKey)) {
-    sortColumn.value = sortKey as SortColumn;
-  }
-
-  if (directionKey && allowedDirs.has(directionKey)) {
-    sortDirection.value = directionKey as SortDirection;
-  }
-
-  if (categoryKey && categories.value.includes(categoryKey)) {
-    categoryFilter.value = categoryKey;
-  }
-
-  if (hasFixKey !== null) {
-    hasFixOnly.value = hasFixKey === "true";
-  }
-};
-
-if (!import.meta.env.SSR) {
-  handleInitialQueryParams();
+function sortBy(key: string) {
+  descending.value = sort.value === key && !descending.value;
+  sort.value = key;
 }
 
-watch([sortColumn, sortDirection, categoryFilter, hasFixOnly], () => {
-  const params = new URLSearchParams(location.search);
-  params.set("sort", sortColumn.value);
-  params.set("dir", sortDirection.value);
+function resetFilters() {
+  category.value = "all";
+  onlyFixable.value = false;
+}
 
-  if (categoryFilter.value !== "all") {
-    params.set("category", categoryFilter.value);
-  } else {
-    params.delete("category");
-  }
-
-  if (hasFixOnly.value) {
-    params.set("has_fix", "true");
-  } else {
-    params.delete("has_fix");
-  }
-
-  const searchParams = params.toString();
-  const url = location.pathname + (searchParams ? `?${searchParams}` : "") + location.hash;
-
-  history.replaceState(null, "", url);
+// The server renders the page without a query, so the address is read once that markup is hydrated.
+onMounted(() => {
+  const query = new URLSearchParams(location.search);
+  const isColumn = columns.some((column) => column.key === query.get("sort"));
+  if (isColumn) sort.value = query.get("sort")!;
+  descending.value = query.get("dir") === "desc";
+  if (categories.includes(query.get("category")!)) category.value = query.get("category")!;
+  onlyFixable.value = query.get("has_fix") === "true";
 });
 
-// Helpers
-const fixTitle = (fix: string) => {
-  switch (fix) {
-    case "fixable_fix":
-      return "Has automatic fix";
-    case "conditional_fix":
-      return "Has conditional automatic fix";
-    case "fixable_unsafe_fix":
-      return "Has unsafe automatic fix";
-    case "conditional_unsafe_fix":
-      return "Has conditional unsafe fix";
-    case "fixable_safe_fix_or_unsafe_fix":
-      return "Has safe or unsafe fix";
-    case "conditional_safe_fix_or_unsafe_fix":
-      return "Has conditional safe or unsafe fix";
-    case "none":
-    default:
-      return "No fix available";
-  }
-};
-
-// Apply filters and sorting to all rules
-const filteredAndSorted = computed(() => {
-  let filtered = rules.filter((r) => {
-    if (categoryFilter.value !== "all" && r.category !== categoryFilter.value) {
-      return false;
-    }
-
-    if (hasFixOnly.value && !hasFix(r.fix)) {
-      return false;
-    }
-
-    return true;
-  });
-
-  // Sort the filtered results
-  return filtered.slice().sort((a, b) => {
-    let comparison = 0;
-
-    switch (sortColumn.value) {
-      case "name":
-        comparison = a.value.localeCompare(b.value);
-        break;
-      case "category": {
-        comparison = a.category.localeCompare(b.category);
-        if (comparison === 0) comparison = a.value.localeCompare(b.value);
-        break;
-      }
-      case "default": {
-        const aDefault = a.default ? 1 : 0;
-        const bDefault = b.default ? 1 : 0;
-        comparison = bDefault - aDefault; // default rules first
-        if (comparison === 0) comparison = a.value.localeCompare(b.value);
-        break;
-      }
-      case "fix": {
-        // sort by whether it has a fix or not,
-        // and then by fix type alphabetically.
-        const af = a.fix;
-        const bf = b.fix;
-
-        if (hasFix(af) && !hasFix(bf)) {
-          comparison = 1;
-        } else if (!hasFix(af) && hasFix(bf)) {
-          comparison = -1;
-        } else {
-          comparison = af.localeCompare(bf);
-        }
-
-        break;
-      }
-    }
-
-    return sortDirection.value === "asc" ? comparison : -comparison;
-  });
+watch([sort, descending, category, onlyFixable], () => {
+  const url = new URL(location.href);
+  const update = (name: string, value: string, isInitial: boolean) =>
+    isInitial ? url.searchParams.delete(name) : url.searchParams.set(name, value);
+  update("sort", sort.value, sort.value === "name");
+  update("dir", "desc", !descending.value);
+  update("category", category.value, category.value === "all");
+  update("has_fix", "true", !onlyFixable.value);
+  history.replaceState(history.state, "", url);
 });
 </script>
 
 <template>
-  <div class="rules-controls">
-    <div>
-      <label for="categoryFilter"><strong>Category</strong></label>
-      <select id="categoryFilter" v-model="categoryFilter">
+  <div class="filters">
+    <label class="category">
+      Category
+      <select v-model="category">
         <option value="all">All</option>
-        <!-- Display categories with the first letter capitalized. -->
-        <option v-for="c in categories" :key="c" :value="c">
-          {{ c.charAt(0).toUpperCase() + c.slice(1) }}
+        <option v-for="name in categories" :key="name" :value="name">
+          {{ name[0].toUpperCase() + name.slice(1) }}
         </option>
       </select>
-    </div>
-
+    </label>
     <VPButton theme="alt" text="Reset filters" @click="resetFilters" />
-  </div>
-
-  <div class="rules-checkboxes">
-    <label>
-      <input type="checkbox" v-model="hasFixOnly" />
-      Has fix available
+    <label class="fixable">
+      <input v-model="onlyFixable" type="checkbox" />
+      Only rules with a fix
     </label>
   </div>
 
@@ -193,154 +85,66 @@ const filteredAndSorted = computed(() => {
     <thead>
       <tr>
         <th
-          @click="toggleSort('name')"
-          @keydown.enter="toggleSort('name')"
-          @keydown.space.prevent="toggleSort('name')"
-          tabindex="0"
-          class="sortable"
+          v-for="{ key, label } in columns"
+          :key="key"
+          :aria-sort="sort !== key ? undefined : descending ? 'descending' : 'ascending'"
         >
-          Rule name
-          <span v-if="sortColumn === 'name'" class="sort-indicator">
-            {{ sortDirection === "asc" ? "▲" : "▼" }}
-          </span>
-        </th>
-        <th
-          @click="toggleSort('category')"
-          @keydown.enter="toggleSort('category')"
-          @keydown.space.prevent="toggleSort('category')"
-          tabindex="0"
-          class="sortable"
-        >
-          Category
-          <span v-if="sortColumn === 'category'" class="sort-indicator">
-            {{ sortDirection === "asc" ? "▲" : "▼" }}
-          </span>
-        </th>
-        <th
-          @click="toggleSort('default')"
-          @keydown.enter="toggleSort('default')"
-          @keydown.space.prevent="toggleSort('default')"
-          tabindex="0"
-          class="sortable"
-        >
-          Default
-          <span v-if="sortColumn === 'default'" class="sort-indicator">
-            {{ sortDirection === "asc" ? "▲" : "▼" }}
-          </span>
-        </th>
-        <th
-          @click="toggleSort('fix')"
-          @keydown.enter="toggleSort('fix')"
-          @keydown.space.prevent="toggleSort('fix')"
-          tabindex="0"
-          class="sortable"
-        >
-          Fixable?
-          <span v-if="sortColumn === 'fix'" class="sort-indicator">
-            {{ sortDirection === "asc" ? "▲" : "▼" }}
-          </span>
+          <button type="button" @click="sortBy(key)">
+            {{ label }}
+            <span v-if="sort === key" aria-hidden="true">{{ descending ? "▼" : "▲" }}</span>
+          </button>
         </th>
       </tr>
     </thead>
     <tbody>
-      <tr v-for="r in filteredAndSorted" :key="r.value">
+      <tr v-for="rule in rows" :key="rule.value">
         <td>
-          <a :href="`/docs/guide/usage/linter/rules/${r.value}`">{{ r.value }}</a>
+          <a :href="`/docs/guide/usage/linter/rules/${rule.value}`">{{ rule.value }}</a>
         </td>
-        <td>{{ r.category }}</td>
-        <td style="text-align: center" v-if="r.default">
-          <span title="Default enabled">✅</span>
-        </td>
-        <td v-else></td>
-        <td style="text-align: center" :title="fixTitle(r.fix)">
-          {{ fixEmoji(r.fix) }}
-        </td>
+        <td>{{ rule.category }}</td>
+        <td class="mark">{{ rule.default ? "✅" : "" }}</td>
+        <td class="mark" :title="fixes[rule.fix].title">{{ fixes[rule.fix].icon }}</td>
       </tr>
-      <tr v-if="filteredAndSorted.length === 0">
-        <td colspan="4" style="opacity: 0.7">No rules match current filters.</td>
+      <tr v-if="rows.length === 0">
+        <td :colspan="columns.length">No rule matches these filters.</td>
       </tr>
     </tbody>
   </table>
 </template>
 
 <style scoped>
-select {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
-  margin-top: 0.5rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 4px;
-  background-color: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  cursor: pointer;
-  font-size: 0.9rem;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
-}
-
-select:hover {
-  border-color: var(--vp-c-brand-1);
-}
-
-select:focus {
-  outline: none;
-  border-color: var(--vp-c-brand-2);
-  box-shadow: 0 0 0 2px var(--vp-c-brand-soft);
-}
-
-input[type="checkbox"]:focus {
-  outline: 1px solid var(--vp-c-brand-1);
-  outline-offset: 1px;
-}
-
-.rules-controls {
-  margin: 1rem 0;
-  display: grid;
-  gap: 0.75rem;
-  grid-template-columns: minmax(220px, 1fr) auto;
-  align-items: end;
-}
-
-@media (width <= 640px) {
-  .rules-controls {
-    grid-template-columns: 1fr;
-    align-items: stretch;
-  }
-}
-
-.rules-checkboxes {
+.filters {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 0.75rem;
-  align-items: center;
+  align-items: end;
+  gap: 12px;
 }
 
-.rules-checkboxes label {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  cursor: pointer;
+.category {
+  flex: 1;
 }
 
-.sortable {
-  cursor: pointer;
-  user-select: none;
+select {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--vp-c-border);
+  border-radius: 4px;
+  background: var(--vp-c-bg-elv);
+}
+
+.fixable {
+  flex-basis: 100%;
+}
+
+th button {
+  font-weight: inherit;
   white-space: nowrap;
 }
 
-.sortable:hover {
-  background-color: var(--vp-c-bg-soft);
-}
-
-.sortable:focus {
-  outline: 1px solid var(--vp-c-brand-1);
-  outline-offset: -1px;
-  background-color: var(--vp-c-bg-soft);
-}
-
-.sort-indicator {
-  margin-left: 0.25rem;
-  font-size: 0.75em;
+.mark {
+  text-align: center;
+  white-space: nowrap;
 }
 </style>
