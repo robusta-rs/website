@@ -49,7 +49,8 @@ import java.util.Map; /* robusta-disable-line unused-import -- Kept to match gen
 
 ## robusta-disable-next-line
 
-Suppress findings that start on the line after the comment ends.
+Suppress findings that start on the line after the comment ends. The comment
+must be on a line of its own.
 
 ```java
 // robusta-disable-next-line unused-import -- Matches the upstream source.

@@ -25,7 +25,7 @@ configured per project, and options omitted from `robusta.yaml` are read from
 ## Batteries included
 
 - [Import sorting](./formatter/sorting#sort-imports) into sections and groups
-- [Javadoc formatting](./formatter/config-file-reference#format-javadoc)
+- [Javadoc formatting](./config-file-reference#format-javadoc)
 
 ## Getting started
 
@@ -76,5 +76,5 @@ robusta format --fix
 
 ## References
 
-- [CLI reference](./formatter/cli)
-- [Config file reference](./formatter/config-file-reference)
+- [CLI reference](./cli)
+- [Config file reference](./config-file-reference)

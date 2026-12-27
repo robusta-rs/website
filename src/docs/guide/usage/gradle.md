@@ -7,17 +7,42 @@ description: Run Robusta from Gradle with the rs.robusta plugin.
 
 The `rs.robusta` plugin registers formatting and lint tasks. They run the
 native executable for the running platform, which the plugin fetches from the
-repositories that served it.
+project's repositories.
 
 ## Apply the plugin
 
-Apply the plugin once in `settings.gradle.kts`, so it applies to every project:
+Apply the plugin in the root project's `build.gradle.kts`, and declare a
+repository that serves Maven Central:
 
 ```kotlin
 plugins {
-    id("rs.robusta") version "0.2.0"
+    id("rs.robusta") version "0.3.0"
+}
+
+repositories {
+    mavenCentral()
 }
 ```
+
+::: warning Not on the Gradle Plugin Portal yet
+Gradle is still reviewing version 0.3.0 for the Plugin Portal. Until it is
+approved, let Gradle find the plugin on Maven Central by adding this at the top
+of `settings.gradle.kts`, or `mavenCentral()` to the `pluginManagement`
+repositories already there:
+
+```kotlin
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+```
+
+:::
+
+The root project's tasks cover every project inside it. Apply the plugin in an
+inner project too if it should have tasks of its own.
 
 ## Requirements
 
@@ -38,8 +63,8 @@ The plugin requires Gradle 7.3 or later, running on Java 8 or later.
 | `robustaCheckFix`                                          | Write formatting and safe lint fixes.          |
 | `robustaFormat` / `robustaFormatDiff` / `robustaFormatFix` | Check, preview, or apply formatting.           |
 | `robustaLint` / `robustaLintDiff` / `robustaLintFix`       | Check, preview, or apply safe lint fixes.      |
-| `robustaConfigShow`                                        | Print the project's resolved configuration.    |
-| `robustaConfigInit`                                        | Create a starter configuration in the project. |
+| `robustaConfig`                                            | Print the project's resolved configuration.    |
+| `robustaInit`                                              | Create a starter configuration in the project. |
 | `robustaVersion`                                           | Print the native executable's version.         |
 
 Robusta tasks are not attached to Gradle's `check` task automatically. Invoke
@@ -70,11 +95,11 @@ project's directory.
 ./gradlew :app:robustaCheck
 ```
 
-An enclosing source run can cover an inner task when its operation, options,
-working directory, and source coverage match. Covered tasks are skipped after
-a successful enclosing run. Native-pruned directories and nested repository
-boundaries can require separate runs; physical nesting alone does not
-guarantee coverage.
+When a build runs the same source task in a project and in one inside it, with
+the same options, the outer run covers both and the inner task is skipped. This
+includes an inner project in a Git repository of its own. `robustaConfig`,
+`robustaInit`, and `robustaVersion` run only in the outer project, whatever
+their options.
 
 A shared build service serializes Robusta tasks, including with `--parallel`.
 

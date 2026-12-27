@@ -19,7 +19,7 @@ Add the plugin to your project's `pom.xml`:
     <plugin>
       <groupId>rs.robusta</groupId>
       <artifactId>robusta-maven-plugin</artifactId>
-      <version>0.2.0</version>
+      <version>0.3.0</version>
     </plugin>
   </plugins>
 </build>
@@ -44,8 +44,8 @@ mvn robusta:check-fix
 | `robusta:check-fix`                                             | Write formatting and safe lint fixes.         |
 | `robusta:format` / `robusta:format-diff` / `robusta:format-fix` | Check, preview, or apply formatting.          |
 | `robusta:lint` / `robusta:lint-diff` / `robusta:lint-fix`       | Check, preview, or apply safe lint fixes.     |
-| `robusta:config-show`                                           | Print the module's resolved configuration.    |
-| `robusta:config-init`                                           | Create a starter configuration in the module. |
+| `robusta:config`                                                | Print the module's resolved configuration.    |
+| `robusta:init`                                                  | Create a starter configuration in the module. |
 | `robusta:version`                                               | Print the native executable's version.        |
 
 The goals have no default lifecycle phase. Invoke `robusta:check` explicitly
@@ -73,10 +73,11 @@ Source goals run from that root, scoped to their selected module directories,
 so the modules share its [suppression baseline](./linter/baseline). Configuration
 goals run in the selected module's directory.
 
-For goals invoked on the command line, the reactor omits module scopes
-already covered by an enclosing selected scope. Nested repositories and
-native-pruned directories can retain separate scopes. Lifecycle-bound
-executions use their module's scope.
+For source goals invoked on the command line, a selected module covers the
+modules inside it that configure the same options, and their goals are skipped.
+This includes a module in a Git repository of its own. `robusta:config`,
+`robusta:init`, and `robusta:version` run only in the outer module, whatever
+their options. Lifecycle-bound executions use their module's scope.
 
 A shared lock serializes plugin processes, including with Maven's `-T` option.
 
