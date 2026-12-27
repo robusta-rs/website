@@ -1,25 +1,25 @@
 ---
 title: "Rules | Linter"
-description: All Robusta linter rules, with their category, default status, and fix availability.
+description: Every lint rule of Robusta, with its category, whether it is on by default, and the kinds of fix it has.
 editLink: false
 ---
 
 # Rules
 
-- Total number of rules: {{ rulesCount }}
-- Rules turned on by default: {{ defaultCount }}
-- Rules with fixes available: {{ fixableCount }}
+- Rules: {{ rulesCount }}
+- On by default: {{ defaultCount }}
+- With a fix: {{ fixableCount }}
 
 ::: details Rule categories
 
-Categories group rules by intent and can be enabled together in configuration. See [Enable groups of rules with categories](/docs/guide/usage/config#enable-groups-of-rules-with-categories) for details.
+A rule's category says what kind of code it reports. [Enable groups of rules with categories](/docs/guide/usage/config#enable-groups-of-rules-with-categories) describes each category and shows how to set the severity of all its rules at once.
 
 :::
 
-::: details Legend for 'Fixable?' column
+::: details Icons in the 'Fixable?' column
 
-- 🛠️: an auto-fix is available for this rule
-- ⚠️🛠️: an unsafe auto-fix is available for this rule
+- 🛠️: the rule has a safe fix
+- ⚠️🛠️: the rule has an unsafe fix
 
 :::
 

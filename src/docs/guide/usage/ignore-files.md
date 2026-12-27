@@ -1,48 +1,46 @@
 ---
 title: "Ignore files | Linter and Formatter"
-description: Control which files Robusta formats and lints.
+description: See which Java files Robusta skips, and have it skip or keep others.
 ---
 
 # Ignore files
 
-Repositories contain Java files that should not be formatted or linted, such
-as build output, generated sources, or vendored code. Robusta's ignore model
-works the same way locally, in builds, and in CI.
+Not every Java file in a repository is yours to change: a build writes some, and
+others are copies of someone else's code. Robusta decides which files to skip by
+the same rules on your machine, in a Gradle or Maven build, and in CI.
 
 ::: tip
-Prefer `ignore-patterns` in `robusta.yaml` over command-line ignore options.
-Every developer and every Gradle or Maven run then uses the same ignores.
+Put the files to skip in `robusta.yaml`, not in command-line options. Everyone
+on the project, and every Gradle or Maven run, then skips the same ones.
 :::
 
-Some ignore mechanisms apply globally, while others are scoped to the config
-file they belong to:
+Which files an ignore can cover depends on where you write it:
 
-| Mechanism                                                             | Scope                 |
-| --------------------------------------------------------------------- | --------------------- |
-| `--ignore-pattern` / `--ignore-path`                                  | Global                |
-| `ignore-patterns` / `format.ignore-patterns` / `lint.ignore-patterns` | Scoped to that config |
+| Ignore                                                                | Covers                           |
+| --------------------------------------------------------------------- | -------------------------------- |
+| `--ignore-pattern` / `--ignore-path`                                  | Every file of the run            |
+| `ignore-patterns` / `format.ignore-patterns` / `lint.ignore-patterns` | Files that use its configuration |
 
 ## Default ignores
 
-Robusta selects `.java` files and automatically ignores:
+Robusta selects `.java` files, but not:
 
 - Files matched by `.gitignore` files in a selected directory, its
   subdirectories, and its parents up to the repository root, and by the
-  repository's `.git/info/exclude` (global Git ignore files are not respected)
+  repository's `.git/info/exclude` (your global Git ignore file has no effect)
 - Version-control directories found inside a selected directory: `.git`, `.hg`,
   `.jj`, `.sl`, and `.svn`
 
-Hidden files are not automatically ignored.
+Other files and directories whose names start with a dot are not skipped.
 
-`.gitignore` scopes file discovery. A Java file named explicitly on the
-command line is still processed even if `.gitignore` matches it, while an
-ignored directory named explicitly selects nothing.
+`.gitignore` applies only while Robusta searches directories. A Java file that it
+matches is still formatted or linted when you name the file on the command line,
+but naming an ignored directory selects nothing.
 
 ## `ignore-patterns`
 
-The recommended approach is to define ignores in your config file using
-`ignore-patterns`. Patterns use gitignore syntax and are resolved relative to
-the directory containing `robusta.yaml`.
+In `robusta.yaml`, `ignore-patterns` lists what to skip, with the patterns you
+would write in a `.gitignore` beside it.
 
 ```yaml [robusta.yaml]
 ignore-patterns:
@@ -50,10 +48,9 @@ ignore-patterns:
   - src/main/java/com/example/legacy/
 ```
 
-With [nested configs](./nested-config), a module's config can ignore its own
-generated sources without affecting the rest of the repository. A pattern
-cannot reach outside its configuration directory: one containing `..` is
-rejected.
+The patterns of a [nested config](./nested-config) affect only files below its
+directory, so a module can list its generated sources there. Robusta rejects a
+pattern that contains `..`.
 
 Top-level `ignore-patterns` apply to every command. To skip files only when
 formatting, use `format.ignore-patterns`, and only when linting,
@@ -68,40 +65,40 @@ lint:
     - src/test/resources/
 ```
 
-Files matching `ignore-patterns` are skipped even when named explicitly on
-the command line.
+Unlike `.gitignore`, these patterns also skip a file that you name on the
+command line.
 
 ## Ignore from the command line
 
-Command-line options are useful for one-off changes in CI or local debugging.
+Two options skip more files for a single run.
 
-Use an additional ignore file with gitignore syntax:
+`--ignore-path` reads patterns from a file, in gitignore syntax:
 
 ```sh
 robusta check --ignore-path path/to/ignorefile
 ```
 
-Add ignore patterns, resolved relative to the current directory:
+`--ignore-pattern` takes one pattern, relative to the current directory:
 
 ```sh
 robusta check --ignore-pattern 'generated/' --ignore-pattern '*Generated.java'
 ```
 
-Quote patterns to avoid shell glob expansion.
+The quotes stop your shell from replacing a pattern with the files it matches.
 
 ## Unignoring files
 
-Ignore patterns support negation, which keeps specific files inside an ignored
-directory.
-
-To ignore everything under `generated/` except one file, ignore the contents
-rather than the directory itself:
+A pattern that starts with `!` selects files again that an earlier pattern
+ignored. This configuration skips all of `generated/` but `Keep.java`:
 
 ```yaml [robusta.yaml]
 ignore-patterns:
   - generated/**/*
   - "!generated/Keep.java"
 ```
+
+The first pattern has to match the contents, as `generated/**/*` does. With
+`generated/`, the directory itself is ignored, and `Keep.java` with it.
 
 On the command line, the last matching `--ignore-pattern` decides, and a `!`
 pattern re-includes only what an earlier `--ignore-pattern` excluded, not a

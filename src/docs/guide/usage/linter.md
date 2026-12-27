@@ -24,9 +24,9 @@ fix.
 
 ## Correctness-focused defaults
 
-By default, `correctness` rules warn and the other categories are allowed.
-Additional rules and [categories](/docs/guide/usage/config#enable-groups-of-rules-with-categories)
-can be enabled as requirements evolve.
+By default, `correctness` rules warn and the other categories are off. Turn on
+another [category](/docs/guide/usage/config#enable-groups-of-rules-with-categories),
+or a single rule, in `robusta.yaml`.
 
 ## Getting started
 
@@ -63,11 +63,11 @@ Java 27. Preview features are not supported.
 ## Features
 
 - [{{ ruleCount }} built-in rules](/docs/guide/usage/linter/rules), grouped into categories.
-- [Automatic fixes](/docs/guide/usage/linter/automatic-fixes) to apply safe changes quickly.
-- [Ignore files](/docs/guide/usage/ignore-files) to control which paths are linted.
-- [Inline suppressions](/docs/guide/usage/linter/ignore-comments) for ignoring rules within a file.
-- [Suppression baseline](/docs/guide/usage/linter/baseline) for enforcing a rule without fixing every existing error at once.
-- [Output formats](/docs/guide/usage/output-formats) for CI and other tools.
+- [Automatic fixes](/docs/guide/usage/linter/automatic-fixes), with the unsafe ones behind a flag of their own.
+- [Ignore files](/docs/guide/usage/ignore-files), for generated and copied sources.
+- [Inline suppressions](/docs/guide/usage/linter/ignore-comments), for a single finding you want to keep.
+- [Suppression baseline](/docs/guide/usage/linter/baseline), to enforce a rule before every existing error is fixed.
+- [Output formats](/docs/guide/usage/output-formats), for CI and other tools.
 
 ## References
 
