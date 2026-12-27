@@ -1,24 +1,23 @@
 ---
 title: "Nested configuration files | Linter and Formatter"
-description: Use multiple robusta.yaml files to apply different settings to different parts of a repository.
+description: Give a module or directory its own formatting and lint settings with a robusta.yaml of its own.
 ---
 
 # Nested configuration files
 
-Robusta can use multiple `robusta.yaml` files in the same repository and
-applies them based on where files live in the directory tree.
+A module of a multi-module build, or any other directory, can have a
+`robusta.yaml` of its own. It then sets the formatting and lint rules for the
+Java files below it.
 
-This is useful in multi-module builds where modules need their own settings.
-
-If you only need to exclude files or folders, use
-[Ignore files](./ignore-files) instead.
+To make Robusta skip a directory, [ignore it](./ignore-files) instead. That needs
+no second `robusta.yaml`.
 
 ## How it works
 
-For each Java file, Robusta uses the nearest `robusta.yaml` at or above the
-file's directory.
+Robusta looks for a `robusta.yaml` in the directory of the Java file, then in
+each directory above it, and uses the first one it finds.
 
-Given the following structure:
+This project has one at its root and one for a generated client:
 
 ```
 my-project/
@@ -30,7 +29,7 @@ my-project/
     └── src/main/java/Client.java
 ```
 
-Configuration resolution works as follows:
+The two Java files get different configurations:
 
 - `app/src/main/java/App.java` uses `my-project/robusta.yaml`
 - `generated-client/src/main/java/Client.java` uses
@@ -38,20 +37,20 @@ Configuration resolution works as follows:
 
 ## What to expect
 
-Configuration files are not merged. A config in a child directory replaces its
-parent for the files below it; options it omits take their `.editorconfig` or
-default values, not the parent's.
+A Java file takes its settings from one `robusta.yaml`, never from two. An
+option that the nested config omits has its `.editorconfig` or default value,
+whatever the `robusta.yaml` further up sets.
 
-Command-line options override configuration files, regardless of whether they
-come from a parent or child directory.
+A severity you pass with `-A`, `-W`, or `-D` applies over nested configs as it
+does over the one at the root. In both, a rule value in a matching
+`lint.overrides` entry wins over the flag. [Precedence](./config#precedence) has
+the full order.
 
-Passing an explicit config file with `-c` or `--config` disables nested config
-lookup, and Robusta uses only that file.
+Two flags give every Java file the same configuration:
 
-You can also disable nested configs with the `--no-nested-config` flag. Robusta
-then uses the configuration that applies to the current directory for every
-file.
+- `-c` or `--config` uses the file you name.
+- `--no-nested-config` uses the configuration that applies to the current
+  directory, which is the main configuration.
 
-`lint.options` is supported only in the main configuration, the one that
-applies to the current directory. If a nested config sets it, Robusta reports
-an error.
+Only the main configuration can set `lint.options`. A nested config that sets
+it stops the run with an error.

@@ -1,15 +1,13 @@
 ---
 title: "Output formats | Linter and Formatter"
-description: Report Robusta results in formats for CI and other tools.
+description: The report formats of Robusta, each with an example.
 ---
 
 # Output formats
 
-Robusta supports multiple output formats for reporting results. These can be
-used to integrate with CI systems or other tools.
-
-Select a format with the `--reporter` option. Under `check` and `format`, files
-that are not formatted are reported too.
+`--reporter` selects how Robusta writes its findings: for you to read, or for a
+CI system or another program. Under `check` and `format`, files that are not
+formatted are reported too.
 
 The report goes to standard output. When standard output carries a document
 instead, under `--diff`, `--list-different`, or `--stdin-filepath` with a fix
@@ -19,7 +17,9 @@ flag, the report goes to standard error.
 
 ### `--reporter=default`
 
-This is the default output format if none is specified.
+Shows each finding in its source. Without `--reporter`, Robusta uses this format
+except in [GitHub Actions](#reporter-github) and under a
+[coding agent](#reporter-agent).
 
 ```
   ! unused-import: imported name `List` is never used
@@ -37,8 +37,8 @@ Finished in 0ms on 1 file with 5 rules using 14 threads.
 
 ### `--reporter=agent`
 
-Outputs one compact line per finding, intended for automated coding agents and
-similar tooling.
+Outputs one compact line per finding. Robusta selects this format by default when
+a [coding agent](./coding-agents) runs it.
 
 ```
 Example.java:3:18: warning unused-import: imported name `List` is never used help: Remove the unused import.
@@ -59,7 +59,8 @@ Finished in 0ms on 1 file with 5 rules using 14 threads.
 
 ### `--reporter=checkstyle`
 
-Outputs Checkstyle XML, which Checkstyle-aware CI plugins can ingest.
+Writes findings as Checkstyle writes its XML report, so a CI plugin for
+Checkstyle can show them.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -72,8 +73,9 @@ Outputs Checkstyle XML, which Checkstyle-aware CI plugins can ingest.
 
 ### `--reporter=github`
 
-This format is intended for GitHub Actions and GitHub's [annotations
-feature](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-error-message).
+Outputs [workflow
+commands](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands#setting-an-error-message),
+which GitHub shows as annotations on the affected lines.
 
 ```
 ::warning file=Example.java,line=3,endLine=3,col=18,endColumn=22,title=unused-import::Example.java:3:18: imported name `List` is never used
@@ -82,8 +84,7 @@ Found 1 warning and 0 errors.
 Finished in 0ms on 1 file with 5 rules using 14 threads.
 ```
 
-Robusta selects this format by default when it runs in GitHub Actions. Pass a
-different `--reporter` to override this.
+In GitHub Actions, Robusta uses this format unless `--reporter` selects another.
 
 ### `--reporter=gitlab`
 
@@ -145,7 +146,8 @@ report.
 
 ### `--reporter=junit`
 
-Outputs JUnit XML, which CI test-result readers can ingest.
+Reports each finding as a test case in JUnit XML, so a CI system can list it with
+the test results.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -160,8 +162,8 @@ Outputs JUnit XML, which CI test-result readers can ingest.
 
 ### `--reporter=sarif`
 
-Outputs [SARIF](https://sarifweb.azurewebsites.net/) 2.1.0, which code-scanning
-platforms can ingest.
+Outputs a [SARIF](https://sarifweb.azurewebsites.net/) 2.1.0 log, for
+code-scanning platforms.
 
 ```json
 {

@@ -1,12 +1,12 @@
 ---
 title: "Automatic fixes | Linter"
-description: Apply safe and unsafe fixes with Robusta.
+description: Fix lint findings with robusta lint --fix, and see the changes first.
 ---
 
 # Automatic fixes
 
-Robusta can automatically fix some lint violations. Automatic fixes are only
-applied when passing the relevant CLI flags. You choose when to apply them.
+Robusta can fix some of the findings it reports. It leaves your files as they are
+until you pass `--fix`.
 
 No fix raises the source language level: Java 8 input stays valid Java 8 after
 every fix mode.
@@ -15,9 +15,8 @@ every fix mode.
 
 ## Safe fixes
 
-Safe fixes are changes that do not alter program behavior.
-
-Apply safe fixes:
+After a safe fix, the code still compiles and does what it did before. `--fix`
+applies only safe fixes:
 
 ```sh
 robusta lint --fix
@@ -27,10 +26,8 @@ With `check`, `--fix` applies safe lint fixes first and then formatting.
 
 ## Unsafe fixes
 
-Unsafe fixes are changes that may alter what the code does or stop it
-compiling. Review the result.
-
-Apply safe and unsafe fixes:
+An unsafe fix may change what the code does or stop it compiling, so review the
+result. `--unsafe-fixes` adds these to the safe ones:
 
 ```sh
 robusta lint --fix --unsafe-fixes
@@ -72,7 +69,6 @@ mvn robusta:lint-fix -Drobusta.args="--unsafe-fixes"
 
 ## Rule support
 
-Not all rules provide fixes. Some rules support safe fixes, some also provide
-unsafe fixes, and some do not provide fixes. A finding is also reported without
-a fix when its context rules the edit out, such as a comment inside the code the
-fix would remove.
+A rule can have safe fixes, unsafe fixes, both, or none. Where the context rules
+the edit out, such as a comment inside the code it would remove, Robusta reports
+the finding without a fix.

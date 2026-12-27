@@ -1,12 +1,12 @@
 ---
 title: "Quickstart | Linter and Formatter"
-description: Install Robusta and learn the common formatting and linting workflows.
+description: Add Robusta to a Java project, then format and lint it.
 ---
 
 # Quickstart
 
-This page shows how to set up Robusta and the most common workflows, with
-copy-paste commands.
+Add Robusta to your build, run it once, and then look up the command for what you
+want to do next.
 
 ## Install
 
@@ -44,13 +44,13 @@ approved, also [add Maven Central to the plugin repositories](./gradle#apply-the
 :::
 
 ::: tip Native executable
-Robusta is also available as a native executable. Download `robusta-<target>`
+You can run Robusta without a build tool, too. Download `robusta-<target>`
 for your platform from [GitHub Releases](https://github.com/robusta-rs/robusta/releases),
 rename it to `robusta` (`robusta.exe` on Windows), make it executable, and put
 it on your `PATH`.
 :::
 
-Check formatting and lint findings without writing files:
+List formatting differences and lint findings, and leave the files as they are:
 
 ::: code-group
 
@@ -68,7 +68,7 @@ robusta check
 
 :::
 
-Format files and apply safe fixes:
+Write the formatting and the safe lint fixes to the files:
 
 ::: code-group
 
@@ -90,13 +90,13 @@ The [Gradle](./gradle) and [Maven](./maven) pages list every task and goal.
 
 ## Usage
 
-For the complete list of options, see the [CLI reference](./cli).
+The [CLI reference](./cli) describes every command and option.
 
 ```sh
 robusta check [OPTIONS] [PATH]...
 ```
 
-If `PATH` is omitted, Robusta checks the current working directory.
+Without a `PATH`, Robusta checks the current directory.
 `robusta format` runs only the [formatter](./formatter), and `robusta lint`
 only the [linter](./linter). Formatting options are set in the configuration
 file, not on the command line.
@@ -105,31 +105,30 @@ file, not on the command line.
 
 ### Create a config file
 
-Create a starter `robusta.yaml` in the current directory:
+Write a starter `robusta.yaml` to the current directory:
 
 ```sh
 robusta init
 ```
 
-It refuses to overwrite an existing file. Then customize `robusta.yaml` as
-needed. See [Configuration](./config).
+The command fails if the file already exists. [Configuration](./config) explains
+what you can set in it.
 
 ### Fix problems
 
-Format files and apply safe fixes:
+Format, and apply the safe lint fixes:
 
 ```sh
 robusta check --fix
 ```
 
-Also apply unsafe fixes (may change what the code does or stop it compiling):
+Add the unsafe fixes, which may change what the code does or stop it compiling:
 
 ```sh
 robusta check --fix --unsafe-fixes
 ```
 
-See [Automatic fixes](./linter/automatic-fixes) for guidance on when to use
-each mode.
+[Automatic fixes](./linter/automatic-fixes) explains the difference.
 
 ### Preview changes
 
@@ -145,49 +144,49 @@ robusta check --diff
 robusta check --list-different
 ```
 
-This is useful for configuring [files to ignore](./ignore-files).
+A path you did not expect here may be a [file to ignore](./ignore-files).
 
 ### Ignore files
 
-Add ignore patterns from the command line:
+Skip files for one run:
 
 ```sh
 robusta check --ignore-pattern "generated/" --ignore-pattern "*Generated.java"
 ```
 
-See [Ignore files](./ignore-files).
+[Ignore files](./ignore-files) shows how to skip them in every run.
 
 ### Fail CI reliably
 
-Only report errors:
+List the errors and hide the warnings:
 
 ```sh
 robusta check --quiet
 ```
 
-Fail if any warnings are found:
+Let any warning fail the run:
 
 ```sh
 robusta check --deny-warnings
 ```
 
-Fail if warnings exceed a threshold:
+Set how many warnings a run may have:
 
 ```sh
 robusta check --max-warnings 0
 ```
 
-See [CI setup](./ci).
+[Setup CI](./ci) has jobs for GitHub Actions and GitLab CI.
 
 ### Use machine-readable output
 
-Select a report format:
+Print the report as JSON:
 
 ```sh
 robusta check --reporter json
 ```
 
-See [Output formats](./output-formats) for every format.
+[Output formats](./output-formats) shows this format and the others.
 
 ### Piping file contents
 
@@ -200,7 +199,7 @@ cat Example.java | robusta check --fix --stdin-filepath src/main/java/Example.ja
 
 ### Inspect the effective configuration
 
-Print the configuration that applies to the current directory:
+Show the settings that apply to the current directory:
 
 ```sh
 robusta config
@@ -218,13 +217,14 @@ robusta config --files
 robusta lint --rules
 ```
 
-The full list is in the [Rules reference](./linter/rules).
+The [Rules reference](./linter/rules) has a page for each rule.
 
 ## Next steps
 
-- Configure formatting, rules, and ignores: [Configuration](./config)
-- Run Robusta from your build: [Gradle](./gradle), [Maven](./maven)
-- [Setup CI](./ci)
-- Adopt a rule in existing code: [Suppression baseline](./linter/baseline)
-- Learn advanced features: [sorting](./formatter/sorting)
+- [Configuration](./config): change the formatting, the rules, and their
+  severities
+- [Gradle](./gradle) and [Maven](./maven): run Robusta from your build
+- [Setup CI](./ci): fail a build on unformatted code or lint errors
+- [Suppression baseline](./linter/baseline): adopt a rule in existing code
+- [Sorting](./formatter/sorting): choose the order of imports
 - [CLI reference](./cli)

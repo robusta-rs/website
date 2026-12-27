@@ -5,15 +5,15 @@ description: Suppress lint findings with @SuppressWarnings or use robusta-disabl
 
 # Inline suppressions
 
-Inline suppressions are an escape hatch for exceptional cases where a rule is
-correct in general but a particular finding is intentional. Robusta supports
-Java's `@SuppressWarnings` annotation and disable comments. To adopt a rule
-across an existing project, use a [baseline](./baseline) instead.
+To keep a rule on but leave the code of one finding as it is, suppress the
+finding in the source with Java's `@SuppressWarnings` annotation or a disable
+comment. To adopt a rule across an existing project, use a
+[baseline](./baseline) instead.
 
-In a line comment (`//`) or block comment (`/* */`), put `robusta-disable-line`
-or `robusta-disable-next-line` at the start of the comment text. List rule names
-separated by commas, or omit the list to suppress every rule. Add `--` followed
-by an explanation if needed.
+The text of a disable comment, `//` or `/* */`, starts with
+`robusta-disable-line` or `robusta-disable-next-line`. After that come the names
+of the rules to suppress, separated by commas; without names, the comment
+suppresses every rule. You can add `--` and an explanation at the end.
 
 ## `@SuppressWarnings("robusta:<rule>")`
 
@@ -59,25 +59,26 @@ import java.util.List;
 
 ## Report unused suppressions
 
-Reporting unused suppressions is disabled by default. When enabled, Robusta
-reports suppressions that silence no finding, including those for rules that
-are off.
+A suppression can outlive the finding it was written for. On request, Robusta
+reports every suppression that silences no finding, including those for rules
+that are off.
 
-Enable reporting:
+Report them as warnings:
 
 ```sh
 robusta lint --report-unused-suppressions
 ```
 
-Specify the severity:
+Report them at another severity:
 
 ```sh
 robusta lint --report-unused-suppressions-severity deny
 ```
 
-Only one of these options can be used at a time.
+Robusta rejects a command line with both options.
 
-This can also be set in the main configuration file:
+To have them reported in every run, set the severity in the main configuration
+file:
 
 ```yaml [robusta.yaml]
 lint:

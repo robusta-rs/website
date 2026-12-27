@@ -5,13 +5,13 @@ description: Run Robusta in CI from Gradle or Maven.
 
 # Setup CI and other integrations
 
-You can - and should - set up your CI pipeline to run Robusta and fail the
-build on formatting differences and lint errors.
+Once your CI runs Robusta, a change with unformatted code or a lint error fails
+the build.
 
 ## CI
 
-These instructions assume you have applied the [Gradle](./gradle) or
-[Maven](./maven) plugin and committed a `robusta.yaml`.
+The jobs below run Robusta through the [Gradle](./gradle) or [Maven](./maven)
+plugin. Apply the plugin and commit your `robusta.yaml` first.
 
 `robustaCheck` and `robusta:check` verify formatting and report lint findings
 without writing. They fail when a file is not formatted or error-level
@@ -24,7 +24,7 @@ only the formatter or the linter.
 
 ### GitHub Actions
 
-Create `.github/workflows/robusta.yml`:
+Save this workflow as `.github/workflows/robusta.yml`:
 
 ::: code-group
 
@@ -43,9 +43,8 @@ jobs:
   robusta:
     runs-on: ubuntu-latest
     steps:
-      # NOTE: For security, it is strongly recommended to pin all
-      # actions to a specific SHA hash instead of using a version
-      # tag like this.
+      # A version tag can be moved to other code. To rule that
+      # out, pin each action to a commit SHA.
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -71,9 +70,8 @@ jobs:
   robusta:
     runs-on: ubuntu-latest
     steps:
-      # NOTE: For security, it is strongly recommended to pin all
-      # actions to a specific SHA hash instead of using a version
-      # tag like this.
+      # A version tag can be moved to other code. To rule that
+      # out, pin each action to a commit SHA.
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -86,13 +84,13 @@ jobs:
 
 :::
 
-In GitHub Actions, Robusta reports findings as workflow commands by default,
-which GitHub shows as annotations on the affected lines. Pass a different
-`--reporter` to override this.
+Robusta detects GitHub Actions and reports its findings as workflow commands,
+which GitHub shows as annotations on the affected lines. `--reporter` selects
+another format.
 
 ### GitLab CI
 
-Add a job to your `.gitlab-ci.yml`:
+This job goes in `.gitlab-ci.yml`:
 
 ::: code-group
 

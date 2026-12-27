@@ -1,24 +1,25 @@
 ---
 title: "Configuration | Linter and Formatter"
-description: Configure Robusta's formatter and linter using a robusta.yaml file.
+description: What a robusta.yaml file can set for the formatter and the linter.
 ---
 
 # Configuration
 
-Robusta works out of the box, but most teams commit a `robusta.yaml` to keep
-formatting and linting consistent across local runs, builds, and CI.
+Every setting has a default, so Robusta also runs without a configuration file.
+Commit a `robusta.yaml` to change the defaults for everyone on the project, for
+its Gradle or Maven build, and for CI.
 
 ## Create a config file
 
-To generate a starter config in the current directory:
+`robusta init` writes a starter `robusta.yaml` to the current directory:
 
 ```sh
 robusta init
 ```
 
-Robusta uses the nearest `robusta.yaml` at or above each Java file's
-directory. You can also pass a config explicitly, which disables
-[nested config](./nested-config) lookup:
+Each Java file gets the nearest `robusta.yaml` at or above its directory. With
+`-c` or `--config`, every Java file gets the file you name, and Robusta looks
+for no [nested configs](./nested-config):
 
 ```sh
 robusta check -c ./robusta.yaml
@@ -26,7 +27,8 @@ robusta check -c ./robusta.yaml
 robusta check --config ./robusta.yaml
 ```
 
-A minimal configuration looks like this:
+This `robusta.yaml` sets the line width and makes every `correctness` finding an
+error, except those of one rule:
 
 ```yaml [robusta.yaml]
 format:
@@ -40,17 +42,16 @@ lint:
 
 ## Configuration file format
 
-A configuration file is a YAML mapping. Every section is optional. The
-top-level fields are:
+`robusta.yaml` is a YAML mapping with three sections, all optional:
 
 - `format`: Formatting options such as line width, indentation, import order,
   and Javadoc, and their overrides for file patterns.
 - `lint`: Rule and category severities, rule settings, their overrides for
   file patterns, and run-wide options.
-- `ignore-patterns`: Ignore additional files from the config file.
+- `ignore-patterns`: Java files to skip besides the
+  [default ignores](./ignore-files#default-ignores).
 
-For a complete list of fields, see the
-[Config file reference](./config-file-reference).
+The [Config file reference](./config-file-reference) describes every field.
 
 ## JSON schema
 
@@ -74,8 +75,8 @@ Import order is described in [Sorting](./formatter/sorting).
 
 ### `.editorconfig`
 
-Robusta reads these `.editorconfig` properties for options omitted from
-`robusta.yaml`:
+Where `robusta.yaml` omits one of the options on the right, Robusta takes the
+`.editorconfig` property on the left:
 
 - `indent_style` → `format.indent-style`
 - `indent_size`, `tab_width` → `format.indent-width`
@@ -83,7 +84,7 @@ Robusta reads these `.editorconfig` properties for options omitted from
 - `insert_final_newline` → `format.insert-final-newline`
 - `max_line_length` → `format.line-width`
 
-Both the root section and glob sections that match a Java file are supported.
+Robusta applies every section whose glob matches the Java file, `[*]` included.
 
 ```ini
 [*]
@@ -102,7 +103,7 @@ parents:
 
 ## Configure run options
 
-Use `lint.options` for run-wide behavior:
+`lint.options` holds the settings that concern a run as a whole:
 
 ```yaml [robusta.yaml]
 lint:
@@ -112,23 +113,22 @@ lint:
     report-unused-suppressions: warn
 ```
 
-- `lint.options.deny-warnings` is equivalent to passing `--deny-warnings`.
-- `lint.options.max-warnings` is equivalent to passing `--max-warnings`.
-- `lint.options.report-unused-suppressions` sets the severity of
+- `deny-warnings` fails the run on any warning, like `--deny-warnings`.
+- `max-warnings` fails the run on more warnings than the number you set, like
+  `--max-warnings`.
+- `report-unused-suppressions` sets the severity of
   [unused suppressions](./linter/ignore-comments#report-unused-suppressions).
 
-CLI flags take precedence when both CLI and config values are present.
-`lint.options` is only supported in the main configuration, the one that
-applies to the current directory. A nested config that sets it is rejected.
+A flag on the command line wins over the option it corresponds to. Set
+`lint.options` in the main configuration, the one that applies to the current
+directory: Robusta rejects a nested config that has it.
 
 ## Configure rules
 
-Rules are configured under `lint.rules`.
+`lint.rules` maps the name of a rule to its value, in one of two forms:
 
-A rule value is either:
-
-- a severity: `allow`, `warn`, or `deny`
-- a severity and the rule's settings: `[severity, settings]`
+- `severity`: one of `allow`, `warn`, and `deny`
+- `[severity, settings]`: a severity, and settings that the rule defines
 
 ```yaml [robusta.yaml]
 lint:
@@ -140,13 +140,13 @@ lint:
 
 ### Severity values
 
-- Disable the rule: `allow`
-- Report findings as warnings: `warn`
-- Report findings as errors, failing the run: `deny`
+- `allow`: the rule is off
+- `warn`: its findings are warnings
+- `deny`: its findings are errors, which fail the run
 
 ### Rule settings
 
-To configure a rule's settings, use a list:
+Settings go in the second item of the list:
 
 ```yaml [robusta.yaml]
 lint:
@@ -154,27 +154,31 @@ lint:
     unused-local-variable: [warn, { ignore-pattern: "^unused" }]
 ```
 
-All available rules are listed in the [Rules reference](./linter/rules).
+The [Rules reference](./linter/rules) has a page for each rule.
 
 ### Override severity from the CLI
 
-For quick experiments, you can adjust severity from the command line using:
+To try a severity for one run without changing `robusta.yaml`, pass:
 
 - `-A` / `--allow`
 - `-W` / `--warn`
 - `-D` / `--deny`
 
-Arguments apply after the configuration, from left to right, and a rule value
-in a matching [override](#overrides) applies after them:
+Robusta applies these flags over the configuration, in the order you write
+them:
 
 ```sh
 robusta lint -D unused-import -W modifier-order -A unused-local-variable
 ```
 
+A rule value in a matching [override](#overrides) applies after the flags and
+wins.
+
 ## Enable groups of rules with categories
 
-Categories let you set the severity of rules with similar intent. By default,
-`correctness` rules warn and the other categories are allowed.
+Every rule belongs to a category, and one line sets the severity of all the
+rules in it. By default, `correctness` rules warn and the other categories are
+off.
 
 ```yaml [robusta.yaml]
 lint:
@@ -193,9 +197,9 @@ The categories are:
   implicitly.
 - `style`: Code that Java can write in a shorter or more conventional form.
 
-A rule set under `lint.rules` overrides its category. You can also change
-categories from the CLI with the same `-A`, `-W`, and `-D` options, and `all`
-selects every rule:
+The value of a rule under `lint.rules` wins over its category's. On the command
+line, `-A`, `-W`, and `-D` take the name of a category too, or `all` for every
+rule:
 
 ```sh
 robusta lint -D correctness -W style
@@ -203,8 +207,8 @@ robusta lint -D correctness -W style
 
 ## Overrides
 
-Use `format.overrides` and `lint.overrides` to apply different settings to
-specific files:
+`format.overrides` and `lint.overrides` change settings for the files that a
+glob matches:
 
 ```yaml [robusta.yaml]
 format:
@@ -223,15 +227,15 @@ lint:
         unused-import: allow
 ```
 
-Each override entry has:
+An entry takes these fields:
 
-- `files` (required): Glob patterns to match files.
-- `exclude-files` (optional): Glob patterns to exclude from this override.
-- `options`, in `format.overrides`: Formatting options to apply.
-- `rules`, in `lint.overrides`: Rule values to apply.
+- `files` (required): Globs of the files to change settings for.
+- `exclude-files` (optional): Globs of files to leave out, though `files`
+  matches them.
+- `options`, in `format.overrides`: The formatting options that change.
+- `rules`, in `lint.overrides`: The rule values that change.
 
-Glob patterns are resolved relative to the directory containing
-`robusta.yaml`.
+Globs start from the directory of the `robusta.yaml` they are in.
 
 ## Precedence
 
@@ -247,10 +251,7 @@ An option set to `null`, or left empty, counts as omitted.
 
 ## Next steps
 
-- [Nested configs](./nested-config): Per-directory configuration for
-  multi-module builds.
-- [Ignore files](./ignore-files): Default ignores, `.gitignore` handling, and
-  ignore patterns in config or on the command line.
-- [Config file reference](./config-file-reference): Full schema and field
-  documentation.
-- [CLI reference](./cli): Complete list of flags.
+- [Nested configs](./nested-config): Give a module its own settings.
+- [Ignore files](./ignore-files): See which files Robusta skips, and skip more.
+- [Config file reference](./config-file-reference): Look up a field.
+- [CLI reference](./cli): Look up a flag.
