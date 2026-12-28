@@ -38,11 +38,6 @@ repositories {
 
 :::
 
-::: warning Gradle needs one more step for now
-Gradle is still reviewing version 0.3.0 for the Plugin Portal. Until it is
-approved, also [add Maven Central to the plugin repositories](./gradle#apply-the-plugin).
-:::
-
 ::: tip Native executable
 You can run Robusta without a build tool, too. Download `robusta-<target>`
 for your platform from [GitHub Releases](https://github.com/robusta-rs/robusta/releases),

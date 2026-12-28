@@ -24,23 +24,6 @@ repositories {
 }
 ```
 
-::: warning Not on the Gradle Plugin Portal yet
-Gradle is still reviewing version 0.3.0 for the Plugin Portal. Until it is
-approved, let Gradle find the plugin on Maven Central by adding this at the top
-of `settings.gradle.kts`, or `mavenCentral()` to the `pluginManagement`
-repositories already there:
-
-```kotlin
-pluginManagement {
-    repositories {
-        mavenCentral()
-        gradlePluginPortal()
-    }
-}
-```
-
-:::
-
 The root project's tasks cover every project inside it. Apply the plugin in an
 inner project too if it should have tasks of its own.
 
