@@ -38,12 +38,32 @@ repositories {
 
 :::
 
-::: tip Native executable
-You can run Robusta without a build tool, too. Download `robusta-<target>`
-for your platform from [GitHub Releases](https://github.com/robusta-rs/robusta/releases),
-rename it to `robusta` (`robusta.exe` on Windows), make it executable, and put
-it on your `PATH`.
+To run Robusta without a build tool, install the native executable:
+
+::: code-group
+
+```sh [Linux and macOS]
+curl -fsSL https://robusta.rs/install.sh | sh
+```
+
+```powershell [Windows]
+powershell -c "irm https://robusta.rs/install.ps1 | iex"
+```
+
+```sh [Homebrew]
+brew install robusta-rs/java/robusta
+```
+
 :::
+
+The install scripts put `robusta` in `~/.local/bin`, and print how to add that
+directory to your `PATH` if it is not there. Homebrew works on Linux and macOS.
+The Windows executable is for x86-64 only.
+
+If you cannot use these commands, download `robusta-<target>` for your platform
+from [GitHub Releases](https://github.com/robusta-rs/robusta/releases), rename it
+to `robusta` (`robusta.exe` on Windows), make it executable, and put it on your
+`PATH`.
 
 List formatting differences and lint findings, and leave the files as they are:
 
