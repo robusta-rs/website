@@ -22,6 +22,12 @@ nothing. Line width, indentation, wrapping, blank lines, and import order are
 configured per project, and options omitted from `robusta.yaml` are read from
 [`.editorconfig`](./config#editorconfig).
 
+## Built for scale
+
+Our [benchmarks](https://github.com/robusta-rs/bench-formatter) show Robusta to
+be approximately 9x faster than google-java-format and 7x faster than
+open-java-format, even when those run in a warm JVM.
+
 ## Batteries included
 
 - [Import sorting](./formatter/sorting#sort-imports) into sections and groups
