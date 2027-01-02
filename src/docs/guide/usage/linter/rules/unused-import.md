@@ -2,6 +2,7 @@
 title: "unused-import"
 rule: "unused-import"
 category: "Correctness"
+version: "0.1.0"
 default: true
 fix: "fixable_safe_fix_or_unsafe_fix"
 source: "crates/robusta_linter/src/rules/unused_import.rs"
@@ -24,6 +25,10 @@ deliberately leaves them alone.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

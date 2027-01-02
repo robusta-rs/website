@@ -2,6 +2,7 @@
 title: "redundant-lambda-parameter-parentheses"
 rule: "redundant-lambda-parameter-parentheses"
 category: "Style"
+version: "0.1.0"
 default: false
 fix: "fixable_fix"
 source: "crates/robusta_linter/src/rules/redundant_lambda_parameter_parentheses.rs"
@@ -22,6 +23,10 @@ grammar productions.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

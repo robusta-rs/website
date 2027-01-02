@@ -2,6 +2,7 @@
 title: "broken-null-check"
 rule: "broken-null-check"
 category: "Correctness"
+version: "0.1.0"
 default: true
 fix: "none"
 source: "crates/robusta_linter/src/rules/broken_null_check.rs"
@@ -30,6 +31,10 @@ reported.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

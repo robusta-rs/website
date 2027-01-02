@@ -2,6 +2,7 @@
 title: "modifier-order"
 rule: "modifier-order"
 category: "Style"
+version: "0.1.0"
 default: false
 fix: "fixable_fix"
 source: "crates/robusta_linter/src/rules/modifier_order.rs"
@@ -20,6 +21,10 @@ moving annotations or the trivia between modifier positions.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

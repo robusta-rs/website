@@ -2,6 +2,7 @@
 title: "duplicate-import"
 rule: "duplicate-import"
 category: "Correctness"
+version: "0.1.0"
 default: true
 fix: "fixable_safe_fix_or_unsafe_fix"
 source: "crates/robusta_linter/src/rules/duplicate_import.rs"
@@ -21,6 +22,10 @@ not repeats, because Java cannot combine them into one.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

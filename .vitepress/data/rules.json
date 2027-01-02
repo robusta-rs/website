@@ -2,66 +2,77 @@
   {
     "value": "broken-null-check",
     "category": "correctness",
+    "version": "0.1.0",
     "fix": "none",
     "default": true
   },
   {
     "value": "duplicate-import",
     "category": "correctness",
+    "version": "0.1.0",
     "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": true
   },
   {
     "value": "modifier-order",
     "category": "style",
+    "version": "0.1.0",
     "fix": "fixable_fix",
     "default": false
   },
   {
     "value": "prefer-expression-lambda",
     "category": "style",
+    "version": "0.1.0",
     "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": false
   },
   {
     "value": "redundant-lambda-parameter-parentheses",
     "category": "style",
+    "version": "0.1.0",
     "fix": "fixable_fix",
     "default": false
   },
   {
     "value": "redundant-return",
     "category": "pedantic",
+    "version": "0.1.0",
     "fix": "fixable_fix",
     "default": false
   },
   {
     "value": "redundant-semicolons",
     "category": "correctness",
+    "version": "0.1.0",
     "fix": "fixable_fix",
     "default": true
   },
   {
     "value": "redundant-super-call",
     "category": "pedantic",
+    "version": "0.1.0",
     "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": false
   },
   {
     "value": "unused-import",
     "category": "correctness",
+    "version": "0.1.0",
     "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": true
   },
   {
     "value": "unused-local-variable",
     "category": "correctness",
+    "version": "0.1.0",
     "fix": "fixable_safe_fix_or_unsafe_fix",
     "default": true
   },
   {
     "value": "uppercase-long-suffix",
     "category": "style",
+    "version": "0.1.0",
     "fix": "fixable_fix",
     "default": false
   }

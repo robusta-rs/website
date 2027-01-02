@@ -2,6 +2,7 @@
 title: "uppercase-long-suffix"
 rule: "uppercase-long-suffix"
 category: "Style"
+version: "0.1.0"
 default: false
 fix: "fixable_fix"
 source: "crates/robusta_linter/src/rules/uppercase_long_suffix.rs"
@@ -16,6 +17,10 @@ Replaces the visually ambiguous lowercase `l` suffix on integer literals.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

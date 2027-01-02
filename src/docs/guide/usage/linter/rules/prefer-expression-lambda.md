@@ -2,6 +2,7 @@
 title: "prefer-expression-lambda"
 rule: "prefer-expression-lambda"
 category: "Style"
+version: "0.1.0"
 default: false
 fix: "fixable_safe_fix_or_unsafe_fix"
 source: "crates/robusta_linter/src/rules/prefer_expression_lambda.rs"
@@ -26,6 +27,10 @@ expression keeps the same targets, so its fix is safe.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 
