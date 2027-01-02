@@ -11,7 +11,14 @@ const columns = [
   { key: "category", label: "Category", sortValue: (rule: Rule) => rule.category },
   { key: "default", label: "Default", sortValue: (rule: Rule) => (rule.default ? 0 : 1) },
   { key: "fix", label: "Fixable?", sortValue: (rule: Rule) => fixes[rule.fix].icon },
+  { key: "version", label: "Version", sortValue: (rule: Rule) => versionOrder(rule.version) },
 ];
+
+/** Pads each number, so that comparing the text puts 0.9.0 before 0.10.0. */
+function versionOrder(version: string): string {
+  return version.replace(/\d+/g, (number) => number.padStart(5, "0"));
+}
+
 const categories = [...new Set(rules.map((rule) => rule.category))].sort();
 
 const sort = ref("name");
@@ -104,6 +111,7 @@ watch([sort, descending, category, onlyFixable], () => {
         <td>{{ rule.category }}</td>
         <td class="mark">{{ rule.default ? "✅" : "" }}</td>
         <td class="mark" :title="fixes[rule.fix].title">{{ fixes[rule.fix].icon }}</td>
+        <td :title="`Added in ${rule.version}`">v{{ rule.version }}</td>
       </tr>
       <tr v-if="rows.length === 0">
         <td :colspan="columns.length">No rule matches these filters.</td>

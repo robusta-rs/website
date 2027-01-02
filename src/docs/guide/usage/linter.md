@@ -53,6 +53,7 @@ Next steps:
 
 - [Quickstart](/docs/guide/usage/quickstart)
 - [Configuration](/docs/guide/usage/config)
+- [Setup editors](/docs/guide/usage/editors)
 - [Setup CI](/docs/guide/usage/ci)
 
 ## What the linter supports

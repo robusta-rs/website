@@ -78,6 +78,7 @@ robusta format --fix
 
 - [Quickstart](./quickstart)
 - [Configuration](./config)
+- [Setup editors](./editors)
 - [Setup CI](./ci)
 
 ## References

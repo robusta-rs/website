@@ -174,8 +174,8 @@ code-scanning platforms.
       "tool": {
         "driver": {
           "name": "robusta",
-          "version": "0.3.0",
-          "semanticVersion": "0.3.0",
+          "version": "0.4.0",
+          "semanticVersion": "0.4.0",
           "informationUri": "https://robusta.rs",
           "rules": [
             {

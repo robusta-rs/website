@@ -13,7 +13,8 @@ comment. To adopt a rule across an existing project, use a
 The text of a disable comment, `//` or `/* */`, starts with
 `robusta-disable-line` or `robusta-disable-next-line`. After that come the names
 of the rules to suppress, separated by commas; without names, the comment
-suppresses every rule. You can add `--` and an explanation at the end.
+suppresses every rule. You can add an explanation at the end, after `--` with
+whitespace on both sides.
 
 ## `@SuppressWarnings("robusta:<rule>")`
 
@@ -41,7 +42,8 @@ an unused suppression or remove it.
 
 ## robusta-disable-line
 
-Suppress findings that start on the line where the comment begins.
+Suppress findings that start on the line where the comment begins. The comment
+must fit on one line.
 
 ```java
 import java.util.Map; /* robusta-disable-line unused-import -- Kept to match generated source. */
@@ -93,5 +95,5 @@ robusta lint --report-unused-suppressions --fix
 ```
 
 The fix removes Robusta-owned annotation entries while retaining warning
-names used by other tools. Removable disable comments are removed too;
-explanations are retained where the source permits a safe edit.
+names used by other tools. A disable comment that suppresses nothing is removed
+with its explanation.

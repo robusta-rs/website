@@ -16,7 +16,7 @@ repository that serves Maven Central:
 
 ```kotlin
 plugins {
-    id("rs.robusta") version "0.3.0"
+    id("rs.robusta") version "0.4.0"
 }
 
 repositories {
@@ -84,7 +84,7 @@ includes an inner project in a Git repository of its own. `robustaConfig`,
 `robustaInit`, and `robustaVersion` run only in the outer project, whatever
 their options.
 
-A shared build service serializes Robusta tasks, including with `--parallel`.
+The Robusta tasks of a build run one at a time, including with `--parallel`.
 
 ## Examples
 

@@ -19,7 +19,7 @@ Add the plugin to your project's `pom.xml`:
     <plugin>
       <groupId>rs.robusta</groupId>
       <artifactId>robusta-maven-plugin</artifactId>
-      <version>0.3.0</version>
+      <version>0.4.0</version>
     </plugin>
   </plugins>
 </build>
@@ -73,11 +73,11 @@ Source goals run from that root, scoped to their selected module directories,
 so the modules share its [suppression baseline](./linter/baseline). Configuration
 goals run in the selected module's directory.
 
-For source goals invoked on the command line, a selected module covers the
-modules inside it that configure the same options, and their goals are skipped.
-This includes a module in a Git repository of its own. `robusta:config`,
-`robusta:init`, and `robusta:version` run only in the outer module, whatever
-their options. Lifecycle-bound executions use their module's scope.
+For source goals, a selected module covers the modules inside it that configure
+the same options, and their goals are skipped. This holds for goals invoked on
+the command line and for goals bound to the same lifecycle phase, and includes a
+module in a Git repository of its own. `robusta:config`, `robusta:init`, and
+`robusta:version` run only in the outer module, whatever their options.
 
 A shared lock serializes plugin processes, including with Maven's `-T` option.
 
