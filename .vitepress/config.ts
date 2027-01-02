@@ -70,6 +70,7 @@ export default defineConfig({
           { text: "Quickstart", link: `${usage}quickstart` },
           { text: "Configuration", link: `${usage}config` },
           { text: "Coding agents", link: `${usage}coding-agents` },
+          { text: "Editor setup", link: `${usage}editors` },
           { text: "Nested configs", link: `${usage}nested-config` },
           { text: "Gradle", link: `${usage}gradle` },
           { text: "Maven", link: `${usage}maven` },
@@ -78,6 +79,7 @@ export default defineConfig({
           { text: "Output formats", link: `${usage}output-formats` },
           { text: "CLI reference", link: `${usage}cli` },
           { text: "Configuration file reference", link: `${usage}config-file-reference` },
+          { text: "LSP config reference", link: `${usage}lsp-config-reference` },
         ],
       },
       {

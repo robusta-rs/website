@@ -8,6 +8,7 @@ search: false
 - [`robusta lint`↴](#robusta-lint)
 - [`robusta init`↴](#robusta-init)
 - [`robusta config`↴](#robusta-config)
+- [`robusta lsp`↴](#robusta-lsp)
 
 ## robusta
 
@@ -36,6 +37,8 @@ Format and lint Java source files.
   Create `robusta.yaml` in the current directory, failing if it exists.
 - **`config`** &mdash;
   Print the resolved configuration for the current directory as YAML.
+- **`lsp`** &mdash;
+  Start the language server for an editor, over standard input and output.
 
 ## robusta check
 
@@ -350,5 +353,16 @@ Print the resolved configuration for the current directory as YAML.
 
 - **`    --files`** &mdash;
   Print the paths `check` would process instead of the configuration.
+- **`-h`**, **`--help`** &mdash;
+  Prints help information
+
+## robusta lsp
+
+Start the language server for an editor, over standard input and output.
+
+**Usage**: **`robusta`** **`lsp`**
+
+## Available options:
+
 - **`-h`**, **`--help`** &mdash;
   Prints help information

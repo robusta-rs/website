@@ -2,6 +2,7 @@
 title: "redundant-semicolons"
 rule: "redundant-semicolons"
 category: "Correctness"
+version: "0.1.0"
 default: true
 fix: "fixable_fix"
 source: "crates/robusta_linter/src/rules/redundant_semicolons.rs"
@@ -22,6 +23,10 @@ declaration, where a `@deprecated` tag would mark it deprecated.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

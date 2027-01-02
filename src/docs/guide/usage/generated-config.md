@@ -148,7 +148,8 @@ settings.
 
 type: `boolean`
 
-Capitalize the first word of each description paragraph. Default: `false`.
+Capitalize the first word of each description paragraph and Markdown list
+item. Default: `false`.
 
 #### format.javadoc.comment-line-strategy
 
@@ -227,7 +228,8 @@ type: `string[]`
 
 Glob patterns for the files this override leaves out.
 
-Glob patterns relative to the directory containing `robusta.yaml`. `*` does not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
+Glob patterns relative to the directory containing `robusta.yaml`. `*` does
+not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
 
 ##### format.overrides[n].files
 
@@ -235,7 +237,8 @@ type: `string[]`
 
 Glob patterns for the files this override applies to.
 
-Glob patterns relative to the directory containing `robusta.yaml`. `*` does not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
+Glob patterns relative to the directory containing `robusta.yaml`. `*` does
+not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
 
 ##### format.overrides[n].options
 
@@ -377,7 +380,8 @@ type: `string[]`
 
 Glob patterns for the files this override leaves out.
 
-Glob patterns relative to the directory containing `robusta.yaml`. `*` does not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
+Glob patterns relative to the directory containing `robusta.yaml`. `*` does
+not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
 
 ##### lint.overrides[n].files
 
@@ -385,7 +389,8 @@ type: `string[]`
 
 Glob patterns for the files this override applies to.
 
-Glob patterns relative to the directory containing `robusta.yaml`. `*` does not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
+Glob patterns relative to the directory containing `robusta.yaml`. `*` does
+not cross `/`, `**` does, and a pattern without `/` matches a name at any depth.
 
 ##### lint.overrides[n].rules
 

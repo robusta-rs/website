@@ -2,6 +2,7 @@
 title: "redundant-super-call"
 rule: "redundant-super-call"
 category: "Pedantic"
+version: "0.1.0"
 default: false
 fix: "fixable_safe_fix_or_unsafe_fix"
 source: "crates/robusta_linter/src/rules/redundant_super_call.rs"
@@ -33,6 +34,10 @@ comment to that declaration.
 ## How to use
 
 <RuleHowToUse />
+
+## Version
+
+This rule was added in v0.1.0.
 
 ## References
 

@@ -15,7 +15,7 @@ want to do next.
 ```kotlin [Gradle]
 // build.gradle.kts
 plugins {
-    id("rs.robusta") version "0.3.0"
+    id("rs.robusta") version "0.4.0"
 }
 
 repositories {
@@ -30,7 +30,7 @@ repositories {
     <plugin>
       <groupId>rs.robusta</groupId>
       <artifactId>robusta-maven-plugin</artifactId>
-      <version>0.3.0</version>
+      <version>0.4.0</version>
     </plugin>
   </plugins>
 </build>
@@ -239,6 +239,7 @@ The [Rules reference](./linter/rules) has a page for each rule.
 - [Configuration](./config): change the formatting, the rules, and their
   severities
 - [Gradle](./gradle) and [Maven](./maven): run Robusta from your build
+- [Setup editors](./editors): see findings and format files as you edit
 - [Setup CI](./ci): fail a build on unformatted code or lint errors
 - [Suppression baseline](./linter/baseline): adopt a rule in existing code
 - [Sorting](./formatter/sorting): choose the order of imports

@@ -41,6 +41,7 @@ with tools such as SonarQube, Error Prone, and SpotBugs.
 - `robusta format` checks and applies formatting.
 - `robusta lint` reports lint findings and applies their fixes.
 - `robusta check` does both, for CI.
+- `robusta lsp` does both in an [editor](/docs/guide/usage/editors).
 - The [Gradle](/docs/guide/usage/gradle) and [Maven](/docs/guide/usage/maven)
   plugins fetch the executable for the running platform and run it from your
   build.

@@ -25,13 +25,14 @@ export function rulesLlmTablePlugin(): Plugin {
 }
 
 function markdownTable(): string {
-  const rows = rules.map(({ value, category, default: isDefault, fix }) => [
+  const rows = rules.map(({ value, category, default: isDefault, fix, version }) => [
     `[${value}](/docs/guide/usage/linter/rules/${value}.md)`,
     category,
     isDefault ? "✅" : "",
     fixes[fix].icon,
+    version,
   ]);
-  return [["Rule", "Category", "Default", "Fixable?"], Array(4).fill("---"), ...rows]
+  return [["Rule", "Category", "Default", "Fixable?", "Version"], Array(5).fill("---"), ...rows]
     .map((cells) => `| ${cells.join(" | ")} |`)
     .join("\n");
 }
